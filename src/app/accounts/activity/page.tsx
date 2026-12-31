@@ -122,7 +122,7 @@ export default function ActivityPage() {
                         {tx.merchant}
                       </p>
                       <p className="text-[12px] text-[#64748B] truncate">
-                        {tx.category} â€¢ {tx.date}
+                        {tx.category} • {tx.date}
                       </p>
                     </div>
                   </div>

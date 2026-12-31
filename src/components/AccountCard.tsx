@@ -18,7 +18,7 @@ export default function AccountCard({
   onPress,
 }: AccountCardProps) {
   const isCredit = account.type === "credit_card"
-  const displayBalance = balancesHidden ? "â€¢â€¢â€¢â€¢â€¢" : account.balance.toFixed(2)
+  const displayBalance = balancesHidden ? "•••••" : account.balance.toFixed(2)
 
   const progress =
     isCredit && account.availableCredit !== undefined && account.creditLimit
@@ -36,7 +36,7 @@ export default function AccountCard({
             {account.name}
           </h3>
           <p className="text-[12px] text-[#64748B] mt-0.5">
-            â€¢â€¢â€¢â€¢ {account.lastFour}
+            •••• {account.lastFour}
           </p>
         </div>
         <Button

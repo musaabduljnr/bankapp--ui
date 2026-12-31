@@ -50,10 +50,10 @@ export default function HomePage() {
               <span className="px-3 py-1 rounded-full bg-[#00A86B]/20 text-[#63E6B5] text-[11px] font-semibold">Premium</span>
             </div>
             <div className="mt-3 text-[40px] leading-none font-bold tracking-tight tabular-nums">
-              {balancesHidden ? "$â€¢â€¢â€¢â€¢â€¢â€¢" : `$${total.toLocaleString("en-US", { minimumFractionDigits: 2 })}`}
+              {balancesHidden ? "$••••••" : `$${total.toLocaleString("en-US", { minimumFractionDigits: 2 })}`}
             </div>
             <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-              <span className="text-xs text-white/50">Primary account â€¢â€¢â€¢â€¢ 4821</span>
+              <span className="text-xs text-white/50">Primary account •••• 4821</span>
               <button onClick={copyAccount} className="flex items-center gap-1.5 text-xs text-white/70 tap-active">
                 <Copy size={13} /> {copied ? "Copied" : "Copy"}
               </button>

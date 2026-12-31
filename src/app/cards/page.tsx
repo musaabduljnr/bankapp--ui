@@ -84,7 +84,7 @@ export default function CardsPage() {
                         <div className="flex-1 h-1 bg-white/20 rounded-full" />
                       </div>
                       <div className="text-2xl font-mono text-white tabular-nums font-bold mb-1">
-                        {revealedCard === c.id ? c.cardNumber : "â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ " + c.lastFour}
+                        {revealedCard === c.id ? c.cardNumber : "•••• •••• •••• " + c.lastFour}
                       </div>
                       <div className="flex justify-between text-[11px] text-white/60">
                         <span>{c.cardholderName}</span>

@@ -172,7 +172,7 @@ export default function LoginPage() {
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                  placeholder="••••••••"
                   className="w-full pl-9 pr-12 py-3 bg-[#F5F7FA] border border-[#EEF0F3] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0A0D14]/20"
                   autoComplete={isSignUp ? 'new-password' : 'current-password'}
                 />
@@ -263,7 +263,7 @@ export default function LoginPage() {
             <p>By continuing, you agree to our</p>
             <div className="flex items-center justify-center gap-2 mt-1">
               <Link href="#" className="text-[#0A0D14] hover:underline">Terms of Service</Link>
-              <span className="text-[#EEF0F3]">â€¢</span>
+              <span className="text-[#EEF0F3]">•</span>
               <Link href="#" className="text-[#0A0D14] hover:underline">Privacy Policy</Link>
             </div>
           </div>

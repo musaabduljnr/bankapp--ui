@@ -94,7 +94,7 @@ export default function DepositPage() {
                         {a.name}
                       </p>
                       <p className="text-[12px] text-[#64748B]">
-                        â€¢â€¢â€¢â€¢ {a.lastFour}
+                        •••• {a.lastFour}
                       </p>
                     </div>
                     <div className="text-right">
@@ -224,7 +224,7 @@ export default function DepositPage() {
                 <div className="flex justify-between items-center mb-3">
                   <span className="text-sm text-[#64748B]">Account</span>
                   <span className="text-sm font-medium text-[#0A0D14]">
-                    {account.name} â€¢â€¢â€¢â€¢ {account.lastFour}
+                    {account.name} •••• {account.lastFour}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">

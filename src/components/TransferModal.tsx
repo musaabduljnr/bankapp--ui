@@ -94,7 +94,7 @@ export default function TransferModal({
                     >
                       {ACCOUNTS.filter((a) => a.type !== "credit_card").map((a) => (
                         <option key={a.id} value={a.id}>
-                          {a.name} â€¢â€¢â€¢â€¢ {a.lastFour}
+                          {a.name} •••• {a.lastFour}
                         </option>
                       ))}
                     </select>
@@ -115,7 +115,7 @@ export default function TransferModal({
                         {data.mode === "between"
                           ? ACCOUNTS.filter((a) => a.id !== data.fromId).map((a) => (
                               <option key={a.id} value={a.id}>
-                                {a.name} â€¢â€¢â€¢â€¢ {a.lastFour}
+                                {a.name} •••• {a.lastFour}
                               </option>
                             ))
                           : CONTACTS.map((c) => (
@@ -205,14 +205,14 @@ export default function TransferModal({
                     <div className="flex justify-between items-center">
                       <span className="text-sm text-[#64748B]">From</span>
                       <span className="text-sm font-medium text-[#0A0D14]">
-                        {fromAccount.name} â€¢â€¢â€¢â€¢ {fromAccount.lastFour}
+                        {fromAccount.name} •••• {fromAccount.lastFour}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-sm text-[#64748B]">To</span>
                       <span className="text-sm font-medium text-[#0A0D14]">
                         {data.mode === "between"
-                          ? toAccount.name + " â€¢â€¢â€¢â€¢ " + toAccount.lastFour
+                          ? toAccount.name + " •••• " + toAccount.lastFour
                           : contact?.name ?? data.toId}
                       </span>
                     </div>

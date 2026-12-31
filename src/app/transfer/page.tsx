@@ -74,7 +74,7 @@ export default function TransferPage() {
       amount: tx.amount,
       type: "debit" as "debit" | "credit",
       status: "completed" as "completed" | "pending",
-      icon: "ðŸ”„",
+      icon: "↔",
     }
     setTxList((prev) => [newTx, ...prev])
     setSuccess(true)
@@ -137,7 +137,7 @@ export default function TransferPage() {
                 >
                   {ACCOUNTS.filter((a) => a.type !== "credit_card").map((a) => (
                     <option key={a.id} value={a.id}>
-                      {a.name} â€¢â€¢â€¢â€¢ {a.lastFour} (${a.balance.toFixed(2)})
+                      {a.name} •••• {a.lastFour} (${a.balance.toFixed(2)})
                     </option>
                   ))}
                 </select>
@@ -260,7 +260,7 @@ export default function TransferPage() {
                         {tx.merchant}
                       </p>
                       <p className="text-[12px] text-[#64748B] truncate">
-                        {tx.category} â€¢ {tx.date}
+                        {tx.category} • {tx.date}
                       </p>
                     </div>
                   </div>
