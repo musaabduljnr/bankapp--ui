@@ -72,8 +72,8 @@ export default function TransferPage() {
           : CONTACTS.find((c) => c.id === tx.toId)?.name ?? "P2P Transfer",
       category: "Transfer",
       amount: tx.amount,
-      type: "debit",
-      status: "completed",
+      type: "debit" as "debit" | "credit",
+      status: "completed" as "completed" | "pending",
       icon: "🔄",
     }
     setTxList((prev) => [newTx, ...prev])

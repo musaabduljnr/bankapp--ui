@@ -62,7 +62,7 @@ export default function TransferModal({
             <div className="flex items-center justify-between mb-6">
               <button
                 onClick={() => {
-                  if (step > 1) setStep(step - 1)
+                  if (step > 1) setStep((step - 1) as 1 | 2 | 3)
                   else onClose()
                 }}
                 className="w-8 h-8 rounded-full bg-[#F4F6F9] flex items-center justify-center text-[#012169] hover:bg-[#E2E8F0] transition-colors"

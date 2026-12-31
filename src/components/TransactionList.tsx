@@ -7,6 +7,7 @@ import {
 import Link from "next/link"
 import { useState } from "react"
 import { Search, Filter, ChevronRight } from "lucide-react"
+import { Button } from "@/components/ui/Button"
 
 interface TransactionListProps {
   transactions: Transaction[]
@@ -106,10 +107,11 @@ export default function TransactionList({
               ACCOUNTS.find((a) => a.lastFour === tx.id.split("-")[1]) ||
               ACCOUNTS[0]
             return (
-              <Link
-                key={tx.id}
-                className="flex items-center justify-between p-3 bg-white rounded-xl border border-[#E2E8F0] transition-all hover:shadow-sm"
-              >
+              <div key={tx.id}>
+                <Link
+                  href="#"
+                  className="flex items-center justify-between p-3 bg-white rounded-xl border border-[#E2E8F0] transition-all hover:shadow-sm"
+                >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-[#F4F6F9] flex items-center justify-center text-lg">
                     {tx.icon}
@@ -141,6 +143,7 @@ export default function TransactionList({
                   )}
                 </div>
               </Link>
+              </div>
             )
           })
         ) : (

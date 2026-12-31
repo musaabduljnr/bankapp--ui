@@ -2,6 +2,7 @@
 
 import { Eye, EyeOff, ChevronRight } from "lucide-react"
 import { Account } from "@/data/mockBankData"
+import { Button } from "./ui/Button"
 
 interface AccountCardProps {
   account: Account
@@ -25,7 +26,7 @@ export default function AccountCard({
       : 100
 
   return (
-    <article
+    <div
       className="bg-white rounded-2xl p-5 shadow-card border border-[#E2E8F0] tap:scale-[0.98] active:scale-[0.98] transition-transform duration-200"
       onClick={onPress}
     >
@@ -38,12 +39,13 @@ export default function AccountCard({
             •••• {account.lastFour}
           </p>
         </div>
-        <button
+        <Button
+          variant="ghost"
+          size="sm"
           onClick={(e) => {
             e.stopPropagation()
             onTogglePrivacy?.()
           }}
-          className="p-1.5 text-[#64748b] hover:text-[#012169] rounded-md transition-colors"
           aria-label="Toggle balance visibility"
         >
           {balancesHidden ? (
@@ -51,7 +53,7 @@ export default function AccountCard({
           ) : (
             <Eye className="w-4 h-4" />
           )}
-        </button>
+        </Button>
       </div>
 
       <div className="flex items-baseline gap-2 mb-3">
@@ -77,21 +79,21 @@ export default function AccountCard({
             />
           </div>
         </>
-      )}
+      ) : null}
 
       <footer
         className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between"
       >
         {isCredit ? (
-          <button className="text-xs font-semibold text-[#E31837] flex items-center gap-1">
+          <Button variant="ghost" size="sm" className="text-[#E31837] hover:text-[#c91530]">
             Pay Card <ChevronRight size={14} className="text-[#E31837] shrink-0" />
-          </button>
+          </Button>
         ) : (
           <span className="text-[11px] text-[#64748b]">
             Available: ${account.balance.toFixed(2)}
           </span>
         )}
       </footer>
-    </article>
+    </div>
   )
 }
