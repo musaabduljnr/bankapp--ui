@@ -25,7 +25,8 @@ export default function ActivityPage() {
   return (
     <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
-        <header className="px-5 pt-4 pb-2 flex items-center justify-between">
+        <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
+          <div className="flex items-center justify-between">
           <Link
             href="/"
             className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
@@ -46,16 +47,18 @@ export default function ActivityPage() {
               </svg>
             </span>
           </Link>
-          <h1 className="text-lg font-bold text-[#0A0D14]">Account Activity</h1>
+            <h1 className="text-lg font-bold tracking-tight text-[#0A0D14]">Account Activity</h1>
+            <span className="w-8" />
+          </div>
         </header>
 
         <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
           <div className="flex gap-2 mb-6">
             <button
               onClick={() => setFilter("all")}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+              className={`px-4 py-2.5 rounded-full text-sm font-semibold transition-all active:scale-[0.98] ${
                 filter === "all"
-                  ? "bg-[#0A0D14] text-white shadow-sm"
+                  ? "bg-[#0A0D14] text-white"
                   : "bg-white text-[#64748B] border border-[#EEF0F3]"
               }`}
             >
@@ -63,9 +66,9 @@ export default function ActivityPage() {
             </button>
             <button
               onClick={() => setFilter("income")}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+              className={`px-4 py-2.5 rounded-full text-sm font-semibold transition-all active:scale-[0.98] ${
                 filter === "income"
-                  ? "bg-[#0A0D14] text-white shadow-sm"
+                  ? "bg-[#0A0D14] text-white"
                   : "bg-white text-[#64748B] border border-[#EEF0F3]"
               }`}
             >
@@ -73,9 +76,9 @@ export default function ActivityPage() {
             </button>
             <button
               onClick={() => setFilter("expense")}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+              className={`px-4 py-2.5 rounded-full text-sm font-semibold transition-all active:scale-[0.98] ${
                 filter === "expense"
-                  ? "bg-[#0A0D14] text-white shadow-sm"
+                  ? "bg-[#0A0D14] text-white"
                   : "bg-white text-[#64748B] border border-[#EEF0F3]"
               }`}
             >
@@ -102,7 +105,7 @@ export default function ActivityPage() {
               placeholder="Search transactions"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2.5 bg-[#F5F7FA] border border-[#EEF0F3] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0A0D14]/20 transition-all"
+              className="w-full pl-9 pr-4 py-3 bg-white border border-[#EEF0F3] rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-[#00A86B]/20 transition-all"
             />
           </div>
 
@@ -111,7 +114,7 @@ export default function ActivityPage() {
               filtered.map((tx) => (
                 <div
                   key={tx.id}
-                  className="flex items-center justify-between p-3 bg-white rounded-xl border border-[#EEF0F3]"
+                  className="flex items-center justify-between p-4 bg-white rounded-2xl border border-[#EEF0F3]"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-[#F5F7FA] flex items-center justify-center text-lg">

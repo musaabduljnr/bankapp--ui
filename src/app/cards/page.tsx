@@ -52,7 +52,7 @@ export default function CardsPage() {
   return (
     <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
-        <header className="px-5 pt-4 pb-2">
+        <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
           <Link
             href="/"
             className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
@@ -74,8 +74,8 @@ export default function CardsPage() {
                   key={c.id}
                   className={`absolute top-0 left-0 w-full h-full transition-all duration-500 ease-in-out ${i === activeIndex ? "opacity-100 scale-100 z-10" : "opacity-0 scale-90 z-0 pointer-events-none"}`}
                 >
-                  <div className="w-full h-full rounded-3xl p-5 bg-gradient-to-br from-[#0A0D14] to-[#0a1a4d] relative overflow-hidden shadow-card">
-                    <div className="w-10 h-7 bg-[#B8860B] rounded-sm absolute top-5 left-5 shadow-sm border border-[#D4AF37]/30" />
+                  <div className="w-full h-full rounded-3xl p-5 bg-[radial-gradient(circle_at_top_right,_#00A86B_0%,_#0A0D14_42%,_#05070B_100%)] relative overflow-hidden shadow-card">
+                    <div className="w-10 h-7 rounded-md absolute top-5 left-5 shadow-sm border border-white/30 bg-gradient-to-br from-[#F5D889] to-[#9A731B]" />
                     <div className="absolute bottom-5 left-5 right-5">
                       <div className="flex items-center gap-1 mb-1">
                         <span className={`text-[11px] font-mono text-white/70 uppercase tracking-widest ${c.type === "credit" ? "text-[#C9A227]" : ""}`}>
@@ -99,7 +99,7 @@ export default function CardsPage() {
                         const t = setTimeout(() => setRevealedCard(null), 5000)
                         setRevealTimer(t)
                       }}
-                      className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors backdrop-blur"
+                      className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors backdrop-blur tap-active"
                     >
                       {revealedCard === c.id ? (
                         <span className="w-4 h-4" />
@@ -107,7 +107,7 @@ export default function CardsPage() {
                         <span className="w-4 h-4" />
                       )}
                     </button>
-                    <div className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[rgba(255,255,255,0.15)] flex items-center justify-center backdrop-blur border border-white/20">
+                    <div className="absolute top-16 right-5 w-9 h-9 rounded-full bg-[rgba(255,255,255,0.15)] flex items-center justify-center backdrop-blur border border-white/20">
                       {c.type === "credit" ? (
                         <span className="text-xs font-bold text-white">VISA</span>
                       ) : (

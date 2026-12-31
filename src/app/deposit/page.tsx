@@ -25,7 +25,7 @@ export default function DepositPage() {
     return (
       <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
         <div className="device-frame flex flex-col h-screen">
-          <header className="px-5 pt-4 pb-2">
+          <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
             <Link
               href="/"
               className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
@@ -62,7 +62,7 @@ export default function DepositPage() {
   return (
     <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
-        <header className="px-5 pt-4 pb-2">
+        <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
           <Link
             href="/"
             className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"

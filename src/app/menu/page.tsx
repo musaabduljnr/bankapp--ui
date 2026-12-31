@@ -13,6 +13,7 @@ import {
   Moon,
   Sun,
   ChevronRight,
+  MoreHorizontal,
 } from "lucide-react"
 import { Toggle } from "@/components/ui/Toggle"
 import { Button } from "@/components/ui/Button"
@@ -33,7 +34,7 @@ export default function MenuPage() {
   return (
     <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
-        <header className="px-5 pt-4 pb-2">
+        <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
           <Link
             href="/"
             className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
@@ -55,7 +56,7 @@ export default function MenuPage() {
                 <p className="text-[13px] text-[#64748B]">Member since {USER.memberSince}</p>
               </div>
               <Button variant="ghost" size="sm" onClick={() => setDrawerOpen(true)} aria-label="Open menu">
-                <span className="relative">â˜°</span>
+                <MoreHorizontal className="w-5 h-5" />
               </Button>
             </div>
 
@@ -65,7 +66,7 @@ export default function MenuPage() {
                 Profile
               </Link>
               <Button variant="outline" size="sm" onClick={() => setDrawerOpen(true)}>
-                <span className="relative">â˜°</span> Menu
+                <MoreHorizontal className="w-4 h-4" /> Menu
               </Button>
             </div>
           </section>
