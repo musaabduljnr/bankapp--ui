@@ -1,150 +1,116 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import Link from "next/link"
-import {
-  Sun,
-  Moon,
-  Search,
-  Bell,
-  CirclePlus,
-  Send,
-  Upload,
-  CreditCard,
-  Menu,
-  Eye,
-  EyeOff,
-  ChevronRight,
-} from "lucide-react"
+import { Bell, Eye, EyeOff, Copy, Send, Upload, CreditCard, History, ReceiptText, ArrowUpRight } from "lucide-react"
 import BottomNav from "@/components/BottomNav"
 import AccountCard from "@/components/AccountCard"
 import TransactionList from "@/components/TransactionList"
-import { ACCOUNTS, TRANSACTIONS, TABS } from "@/data/mockBankData"
+import { ACCOUNTS, TRANSACTIONS } from "@/data/mockBankData"
 
 export default function HomePage() {
   const [balancesHidden, setBalancesHidden] = useState(false)
-  const [searchQuery, setSearchQuery] = useState("")
+  const [copied, setCopied] = useState(false)
+  const total = ACCOUNTS.filter(a => a.type !== "credit_card").reduce((sum, a) => sum + a.balance, 0)
 
-  const filteredTransactions = TRANSACTIONS.filter(
-    (tx) =>
-      !searchQuery ||
-      tx.merchant.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tx.category.toLowerCase().includes(searchQuery.toLowerCase())
-  )
+  const copyAccount = () => {
+    navigator.clipboard?.writeText("4821")
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
 
   return (
-    <div className="min-h-screen bg-[#F4F6F9] safe-area-top safe-area-bottom">
+    <div className="min-h-screen bg-[#F5F7FA] safe-area-top">
       <div className="device-frame flex flex-col h-screen">
-        {/* Header */}
-        <header className="px-5 pt-4 pb-2">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex-1">
-              <h1 className="text-lg font-bold text-[#012169] leading-tight">
-                Good morning, {typeof window !== "undefined" ? "Alex" : "Alex"}
-              </h1>
-              <p className="text-[13px] text-[#64748b]">
-                Manage your finances with confidence
-              </p>
-            </div>
+        <header className="px-5 pt-5 pb-4 bg-white">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <button
-                className="w-9 h-9 rounded-2xl bg-[#F4F6F9] flex items-center justify-center text-[#012169] hover:bg-[#E2E8F0] transition-colors"
-                aria-label="Notifications"
-              >
-                <Bell className="w-4 h-4" />
-                <span className="absolute right-1 top-1 w-2 h-2 rounded-full bg-[#E31837] border-2 border-white" />
-              </button>
-              <img
-                src="https://ui-avatars.com/api/?name=Alex+Rivera&background=012169&color=fff"
-                alt="Profile"
-                className="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm"
-              />
+              <div className="w-11 h-11 rounded-full bg-[#0A0D14] text-white flex items-center justify-center font-bold">AR</div>
+              <div>
+                <p className="text-xs text-[#64748B] font-medium">Good morning</p>
+                <h1 className="text-lg font-bold tracking-tight text-[#0A0D14]">Alex Rivera</h1>
+              </div>
             </div>
-          </div>
-
-          {/* Search bar */}
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748b]" />
-            <input
-              type="text"
-              placeholder="Search transactions, accounts..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2.5 bg-[#F4F6F9] border border-[#E2E8F0] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#012169]/20 transition-all"
-            />
+            <div className="flex items-center gap-2">
+              <button onClick={() => setBalancesHidden(v => !v)} className="w-10 h-10 rounded-full bg-[#F5F7FA] flex items-center justify-center tap-active" aria-label="Toggle balances">
+                {balancesHidden ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+              <button className="relative w-10 h-10 rounded-full bg-[#F5F7FA] flex items-center justify-center tap-active" aria-label="Notifications">
+                <Bell size={18} />
+                <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#00A86B] ring-2 ring-white" />
+              </button>
+            </div>
           </div>
         </header>
 
-        {/* Account summary cards */}
-        <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
-          <section className="mb-6 space-y-4">
-            {ACCOUNTS.map((account) => (
-              <AccountCard
-                key={account.id}
-                account={account}
-                balancesHidden={balancesHidden}
-                onTogglePrivacy={() => setBalancesHidden((p) => !p)}
-                onPress={() => {}}
-              />
-            ))}
+        <main className="flex-1 overflow-y-auto px-5 pb-28 scroller">
+          <section className="mt-5 rounded-[28px] bg-[#0A0D14] p-6 text-white shadow-device">
+            <div className="flex items-center justify-between">
+              <p className="text-sm text-white/60">Total available balance</p>
+              <span className="px-3 py-1 rounded-full bg-[#00A86B]/20 text-[#63E6B5] text-[11px] font-semibold">Premium</span>
+            </div>
+            <div className="mt-3 text-[40px] leading-none font-bold tracking-tight tabular-nums">
+              {balancesHidden ? "$â€¢â€¢â€¢â€¢â€¢â€¢" : `$${total.toLocaleString("en-US", { minimumFractionDigits: 2 })}`}
+            </div>
+            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span className="text-xs text-white/50">Primary account â€¢â€¢â€¢â€¢ 4821</span>
+              <button onClick={copyAccount} className="flex items-center gap-1.5 text-xs text-white/70 tap-active">
+                <Copy size={13} /> {copied ? "Copied" : "Copy"}
+              </button>
+            </div>
           </section>
 
-          {/* Privacy toggle note */}
-          <div className="px-4 mb-3 flex items-center justify-center text-[11px] text-[#64748b]">
-            <span className={balancesHidden ? "text-[#E31837]" : "text-[#64748b]"}>
-              {balancesHidden ? "Balances hidden" : "Balances visible"}
-            </span>
-          </div>
+          <section className="mt-5 grid grid-cols-2 gap-3">
+            <Link href="/transfer" className="bg-[#00A86B] text-white rounded-full py-4 px-5 flex items-center justify-center gap-2 font-semibold tap-active">
+              <Send size={17} /> Send / Transfer
+            </Link>
+            <Link href="/deposit" className="bg-white border border-[#EEF0F3] text-[#0A0D14] rounded-full py-4 px-5 flex items-center justify-center gap-2 font-semibold tap-active">
+              <Upload size={17} /> Add money
+            </Link>
+          </section>
 
-          {/* Quick actions row */}
-          <section className="mb-6 space-y-4">
-            <h2 className="text-sm font-bold text-[#012169] mb-3 px-1">
-              Quick Actions
-            </h2>
-            <div className="grid grid-cols-2 gap-3 px-1">
+          <section className="mt-7">
+            <h2 className="sr-only">Quick services</h2>
+            <div className="grid grid-cols-4 gap-2">
               {[
-                { label: "Transfer", icon: "Send", to: "/transfer" },
-                { label: "Pay Bills", icon: "Send", to: "/transfer" },
-                { label: "Deposit", icon: "Upload", to: "/deposit" },
-                { label: "Send Money", icon: "Send", to: "/transfer" },
-              ].map((action) => (
-                <Link
-                  key={action.label}
-                  href={action.to}
-                  className="flex flex-col items-center justify-center gap-1.5 bg-white p-3 rounded-2xl border border-[#E2E8F0] shadow-sm tap:scale-95 active:scale-95 transition-all text-decoration-none"
-                >
-                  <div className="w-8 h-8 rounded-xl bg-[#F4F6F9] flex items-center justify-center text-[#012169]">
-                    {action.icon === "Send" ? (
-                      <Send className="w-4 h-4" />
-                    ) : (
-                      <Upload className="w-4 h-4" />
-                    )}
-                  </div>
-                  <span className="text-[11px] font-medium text-[#64748b]">
-                    {action.label}
+                { label: "Transfer", icon: Send, href: "/transfer" },
+                { label: "Pay bills", icon: ReceiptText, href: "/transfer" },
+                { label: "Cards", icon: CreditCard, href: "/cards" },
+                { label: "History", icon: History, href: "/accounts/activity" },
+              ].map(({ label, icon: Icon, href }) => (
+                <Link key={label} href={href} className="flex flex-col items-center gap-2 tap-active">
+                  <span className="w-14 h-14 rounded-2xl bg-white border border-[#EEF0F3] flex items-center justify-center text-[#0A0D14] shadow-card">
+                    <Icon size={21} />
                   </span>
+                  <span className="text-[11px] font-semibold text-[#64748B]">{label}</span>
                 </Link>
               ))}
             </div>
           </section>
 
-          {/* Recent transactions preview */}
-          <section>
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-bold text-[#012169]">
-                Recent Transactions
-              </h2>
-              <Link
-                href="/accounts/activity"
-                className="text-xs font-semibold text-[#012169] flex items-center gap-1"
-              >
-                View All <ChevronRight size={12} className="text-[#012169]" />
-              </Link>
+          <section className="mt-8">
+            <div className="flex items-end justify-between mb-3">
+              <div>
+                <p className="text-xs text-[#64748B] font-medium">Your money</p>
+                <h2 className="text-lg font-bold tracking-tight">Accounts</h2>
+              </div>
+              <Link href="/accounts/activity" className="text-xs font-semibold text-[#007A54] flex items-center">View activity <ArrowUpRight size={13} /></Link>
             </div>
-            <TransactionList
-              transactions={filteredTransactions.slice(0, 5)}
-              isPreview
-            />
+            <div className="flex gap-3 overflow-x-auto pb-2 scroller">
+              {ACCOUNTS.map(account => (
+                <div key={account.id} className="min-w-[270px]">
+                  <AccountCard account={account} balancesHidden={balancesHidden} onTogglePrivacy={() => setBalancesHidden(v => !v)} />
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-8">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-lg font-bold tracking-tight">Recent activity</h2>
+              <Link href="/accounts/activity" className="text-xs font-semibold text-[#007A54]">See all</Link>
+            </div>
+            <TransactionList transactions={TRANSACTIONS.slice(0, 5)} isPreview />
           </section>
         </main>
       </div>

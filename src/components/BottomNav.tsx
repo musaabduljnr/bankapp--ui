@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { usePathname } from "next/navigation"
 import Link from "next/link"
@@ -33,10 +33,10 @@ export default function BottomNav() {
   }
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50">
-      <div className="mx-auto max-w-[430px] w-full px-4 pb-6 pt-3 sm:pb-8 sm:pt-5">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 safe-area-bottom">
+      <div className="mx-auto max-w-[430px] w-full px-4 pb-4 pt-3">
         <div
-          className="flex items-center justify-between bg-white rounded-3xl p-1.5 shadow-card border border-white/60"
+          className="flex items-center justify-between bg-white/90 backdrop-blur-xl rounded-[28px] p-2 shadow-card border border-white/70"
         >
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id
@@ -47,25 +47,25 @@ export default function BottomNav() {
                 key={tab.id}
               href={tab.id === "accounts" ? "/" : `/${tab.id}`}
                 onClick={() => handleTabPress(tab.id)}
-                className="flex-1 items-center justify-center px-3 py-2.5 transition-all duration-200 tap:scale-95"
+                className="flex-1 flex flex-col items-center justify-center px-2 py-1.5 transition-all duration-200 active:scale-[0.98]"
               >
                 <div
-                  className={`flex items-center gap-1.5 rounded-xl p-1.5 transition-colors duration-200 ${
+                  className={`relative flex items-center justify-center w-10 h-8 rounded-full transition-colors duration-200 ${
                     isActive
-                      ? "bg-[rgba(1,33,105,0.08)]"
-                      : ""
+                      ? "bg-[#E6F9F1]"
+                      : "hover:bg-[#F5F7FA]"
                   }`}
                 >
                   <Icon
-                    className={`w-5 h-5 ${isActive ? "text-[#012169]" : "text-[#64748b]"}`}
+                    className={`w-5 h-5 ${isActive ? "text-[#007A54]" : "text-[#64748B]"}`}
                   />
                   {isChecking && isActive && (
-                    <CheckCircle2 className="w-3 h-3 text-[#10B981]" />
+                    <CheckCircle2 className="w-3 h-3 text-[#00A86B]" />
                   )}
                 </div>
                 <span
-                  className={`mt-0.5 text-[10px] font-medium transition-colors ${
-                    isActive ? "text-[#012169]" : "text-[#64748b]"
+                  className={`mt-1 text-[10px] font-semibold transition-colors ${
+                    isActive ? "text-[#0A0D14]" : "text-[#64748B]"
                   }`}
                 >
                   {tab.label}

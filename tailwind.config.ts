@@ -11,21 +11,22 @@ const config: Config = {
     extend: {
       colors: {
         bank: {
-          navy: "#012169",
-          crimson: "#E31837",
-          canvas: "#F4F6F9",
-          border: "#E2E8F0",
-          slate: "#475569",
-          green: "#10B981",
+          navy: "#0A0D14",
+          crimson: "#E53935",
+          canvas: "#F5F7FA",
+          border: "#EEF0F3",
+          slate: "#64748B",
+          green: "#00A86B",
+          mint: "#E6F9F1",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        card: "0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.04)",
-        cardHover: "0 4px 12px -1px rgb(0 0 0 / 0.08)",
-        device: "0 20px 40px -8px rgb(0 0 0 / 0.16)",
+        card: "0 8px 24px -14px rgb(15 23 42 / 0.12)",
+        cardHover: "0 16px 32px -18px rgb(15 23 42 / 0.18)",
+        device: "0 24px 64px -24px rgb(15 23 42 / 0.22)",
       },
       borderRadius: {
         card: "1rem",

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 interface TabProps {
   id: string
@@ -22,8 +22,8 @@ export function TabGroup({ tabs, active, onChange }: TabGroupProps) {
             onClick={() => onChange(tab.id)}
             className={`px-6 py-3 rounded-2xl text-base font-semibold transition-all ${
               isActive
-                ? "bg-[#012169] text-white shadow-sm"
-                : "bg-white text-[#64748b] border border-[#E2E8F0]"
+                ? "bg-[#0A0D14] text-white shadow-sm"
+                : "bg-white text-[#64748B] border border-[#EEF0F3]"
             }`}
           >
             {tab.label}

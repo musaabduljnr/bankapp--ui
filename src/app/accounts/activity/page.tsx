@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import Link from "next/link"
@@ -23,12 +23,12 @@ export default function ActivityPage() {
   })
 
   return (
-    <div className="min-h-screen bg-[#F4F6F9] safe-area-top safe-area-bottom">
+    <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
         <header className="px-5 pt-4 pb-2 flex items-center justify-between">
           <Link
             href="/"
-            className="w-8 h-8 rounded-2xl bg-[#F4F6F9] flex items-center justify-center text-[#012169] hover:bg-[#E2E8F0] transition-colors"
+            className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
           >
             <span className="w-4 h-4">
               <svg
@@ -46,7 +46,7 @@ export default function ActivityPage() {
               </svg>
             </span>
           </Link>
-          <h1 className="text-lg font-bold text-[#012169]">Account Activity</h1>
+          <h1 className="text-lg font-bold text-[#0A0D14]">Account Activity</h1>
         </header>
 
         <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
@@ -55,8 +55,8 @@ export default function ActivityPage() {
               onClick={() => setFilter("all")}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                 filter === "all"
-                  ? "bg-[#012169] text-white shadow-sm"
-                  : "bg-white text-[#64748b] border border-[#E2E8F0]"
+                  ? "bg-[#0A0D14] text-white shadow-sm"
+                  : "bg-white text-[#64748B] border border-[#EEF0F3]"
               }`}
             >
               All
@@ -65,8 +65,8 @@ export default function ActivityPage() {
               onClick={() => setFilter("income")}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                 filter === "income"
-                  ? "bg-[#012169] text-white shadow-sm"
-                  : "bg-white text-[#64748b] border border-[#E2E8F0]"
+                  ? "bg-[#0A0D14] text-white shadow-sm"
+                  : "bg-white text-[#64748B] border border-[#EEF0F3]"
               }`}
             >
               Income
@@ -75,8 +75,8 @@ export default function ActivityPage() {
               onClick={() => setFilter("expense")}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                 filter === "expense"
-                  ? "bg-[#012169] text-white shadow-sm"
-                  : "bg-white text-[#64748b] border border-[#E2E8F0]"
+                  ? "bg-[#0A0D14] text-white shadow-sm"
+                  : "bg-white text-[#64748B] border border-[#EEF0F3]"
               }`}
             >
               Expenses
@@ -85,7 +85,7 @@ export default function ActivityPage() {
 
           <div className="relative mb-6">
             <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748b]"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -102,7 +102,7 @@ export default function ActivityPage() {
               placeholder="Search transactions"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2.5 bg-[#F4F6F9] border border-[#E2E8F0] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#012169]/20 transition-all"
+              className="w-full pl-9 pr-4 py-2.5 bg-[#F5F7FA] border border-[#EEF0F3] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0A0D14]/20 transition-all"
             />
           </div>
 
@@ -111,38 +111,38 @@ export default function ActivityPage() {
               filtered.map((tx) => (
                 <div
                   key={tx.id}
-                  className="flex items-center justify-between p-3 bg-white rounded-xl border border-[#E2E8F0]"
+                  className="flex items-center justify-between p-3 bg-white rounded-xl border border-[#EEF0F3]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#F4F6F9] flex items-center justify-center text-lg">
+                    <div className="w-10 h-10 rounded-lg bg-[#F5F7FA] flex items-center justify-center text-lg">
                       {tx.icon}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-[#012169] truncate">
+                      <p className="text-sm font-medium text-[#0A0D14] truncate">
                         {tx.merchant}
                       </p>
-                      <p className="text-[12px] text-[#64748b] truncate">
-                        {tx.category} • {tx.date}
+                      <p className="text-[12px] text-[#64748B] truncate">
+                        {tx.category} â€¢ {tx.date}
                       </p>
                     </div>
                   </div>
                   <span
                     className={`font-bold text-base tabular-nums ${
-                      tx.type === "credit" ? "text-[#10B981]" : "text-[#012169]"
+                      tx.type === "credit" ? "text-[#00A86B]" : "text-[#0A0D14]"
                     }`}
                   >
                     {tx.type === "credit" ? "+" : "-"}
                     ${tx.amount.toFixed(2)}
                   </span>
                   {tx.status === "pending" && (
-                    <span className="text-[10px] text-[#64748b] mt-0.5 block">
+                    <span className="text-[10px] text-[#64748B] mt-0.5 block">
                       Pending
                     </span>
                   )}
                 </div>
               ))
             ) : (
-              <div className="text-center py-12 text-[#64748b] text-sm">
+              <div className="text-center py-12 text-[#64748B] text-sm">
                 No transactions found.
               </div>
             )}

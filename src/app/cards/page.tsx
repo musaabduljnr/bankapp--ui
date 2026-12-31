@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
@@ -50,23 +50,23 @@ export default function CardsPage() {
   }), [activeIndex, cardControls])
 
   return (
-    <div className="min-h-screen bg-[#F4F6F9] safe-area-top safe-area-bottom">
+    <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
         <header className="px-5 pt-4 pb-2">
           <Link
             href="/"
-            className="w-8 h-8 rounded-2xl bg-[#F4F6F9] flex items-center justify-center text-[#012169] hover:bg-[#E2E8F0] transition-colors"
+            className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
           >
             <ChevronLeft className="w-4 h-4 rotate-180" />
           </Link>
-          <h1 className="text-lg font-bold text-[#012169]">Cards</h1>
+          <h1 className="text-lg font-bold text-[#0A0D14]">Cards</h1>
         </header>
 
         <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
           <div className="mb-6 relative">
             <div className="flex items-center justify-between mb-2">
-              <h2 className="text-sm font-bold text-[#012169]">Your Cards</h2>
-              <span className="text-[11px] text-[#64748b]">{activeIndex + 1} of {CARDS.length}</span>
+              <h2 className="text-sm font-bold text-[#0A0D14]">Your Cards</h2>
+              <span className="text-[11px] text-[#64748B]">{activeIndex + 1} of {CARDS.length}</span>
             </div>
             <div className="relative h-64 overflow-hidden rounded-3xl">
               {CARDS.map((c, i) => (
@@ -74,7 +74,7 @@ export default function CardsPage() {
                   key={c.id}
                   className={`absolute top-0 left-0 w-full h-full transition-all duration-500 ease-in-out ${i === activeIndex ? "opacity-100 scale-100 z-10" : "opacity-0 scale-90 z-0 pointer-events-none"}`}
                 >
-                  <div className="w-full h-full rounded-3xl p-5 bg-gradient-to-br from-[#012169] to-[#0a1a4d] relative overflow-hidden shadow-card">
+                  <div className="w-full h-full rounded-3xl p-5 bg-gradient-to-br from-[#0A0D14] to-[#0a1a4d] relative overflow-hidden shadow-card">
                     <div className="w-10 h-7 bg-[#B8860B] rounded-sm absolute top-5 left-5 shadow-sm border border-[#D4AF37]/30" />
                     <div className="absolute bottom-5 left-5 right-5">
                       <div className="flex items-center gap-1 mb-1">
@@ -84,7 +84,7 @@ export default function CardsPage() {
                         <div className="flex-1 h-1 bg-white/20 rounded-full" />
                       </div>
                       <div className="text-2xl font-mono text-white tabular-nums font-bold mb-1">
-                        {revealedCard === c.id ? c.cardNumber : "•••• •••• •••• " + c.lastFour}
+                        {revealedCard === c.id ? c.cardNumber : "â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ " + c.lastFour}
                       </div>
                       <div className="flex justify-between text-[11px] text-white/60">
                         <span>{c.cardholderName}</span>
@@ -122,7 +122,7 @@ export default function CardsPage() {
                   <button
                     key={i}
                     onClick={() => setActiveIndex(i)}
-                    className={`w-2 h-2 rounded-full transition-all ${i === activeIndex ? "bg-[#012169] w-6" : "bg-[#012169]/30"}`}
+                    className={`w-2 h-2 rounded-full transition-all ${i === activeIndex ? "bg-[#0A0D14] w-6" : "bg-[#0A0D14]/30"}`}
                   />
                 ))}
               </div>
@@ -130,16 +130,16 @@ export default function CardsPage() {
           </div>
 
           <section className="mb-6">
-            <h2 className="text-sm font-bold text-[#012169] mb-4">Card Controls</h2>
+            <h2 className="text-sm font-bold text-[#0A0D14] mb-4">Card Controls</h2>
             <div className="space-y-3">
-              <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#E2E8F0] flex items-center justify-between">
+              <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#EEF0F3] flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#F4F6F9] flex items-center justify-center text-[#012169]">
+                  <div className="w-8 h-8 rounded-lg bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14]">
                     {controls.isLocked ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-[#012169]">Lock Card</p>
-                    <p className="text-[11px] text-[#64748b]">Temporarily freeze all activity</p>
+                    <p className="text-sm font-medium text-[#0A0D14]">Lock Card</p>
+                    <p className="text-[11px] text-[#64748B]">Temporarily freeze all activity</p>
                   </div>
                 </div>
                 <Toggle
@@ -149,14 +149,14 @@ export default function CardsPage() {
                 />
               </div>
 
-              <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#E2E8F0] flex items-center justify-between">
+              <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#EEF0F3] flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#F4F6F9] flex items-center justify-center text-[#012169]">
+                  <div className="w-8 h-8 rounded-lg bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14]">
                     {controls.internationalEnabled ? <Globe2 className="w-4 h-4" /> : <Globe className="w-4 h-4" />}
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-[#012169]">International Transactions</p>
-                    <p className="text-[11px] text-[#64748b]">Enable purchases abroad</p>
+                    <p className="text-sm font-medium text-[#0A0D14]">International Transactions</p>
+                    <p className="text-[11px] text-[#64748B]">Enable purchases abroad</p>
                   </div>
                 </div>
                 <Toggle
@@ -166,14 +166,14 @@ export default function CardsPage() {
                 />
               </div>
 
-              <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#E2E8F0] flex items-center justify-between">
+              <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#EEF0F3] flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#F4F6F9] flex items-center justify-center text-[#012169]">
+                  <div className="w-8 h-8 rounded-lg bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14]">
                     {controls.onlineEnabled ? <Wifi className="w-4 h-4" /> : <WifiOff className="w-4 h-4" />}
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-[#012169]">Online Payments</p>
-                    <p className="text-[11px] text-[#64748b]">Allow e-commerce transactions</p>
+                    <p className="text-sm font-medium text-[#0A0D14]">Online Payments</p>
+                    <p className="text-[11px] text-[#64748B]">Allow e-commerce transactions</p>
                   </div>
                 </div>
                 <Toggle
@@ -183,14 +183,14 @@ export default function CardsPage() {
                 />
               </div>
 
-              <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#E2E8F0] flex items-center justify-between">
+              <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#EEF0F3] flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#F4F6F9] flex items-center justify-center text-[#012169]">
+                  <div className="w-8 h-8 rounded-lg bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14]">
                     <Copy className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-[#012169]">Daily Spending Limit</p>
-                    <p className="text-[11px] text-[#64748b]">${controls.dailyLimit.toFixed(2)}</p>
+                    <p className="text-sm font-medium text-[#0A0D14]">Daily Spending Limit</p>
+                    <p className="text-[11px] text-[#64748B]">${controls.dailyLimit.toFixed(2)}</p>
                   </div>
                 </div>
                 <Input

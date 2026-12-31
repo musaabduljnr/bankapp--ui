@@ -1,15 +1,16 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --bank-navy: #012169;
-    --bank-crimson: #E31837;
-    --bank-canvas: #F4F6F9;
-    --bank-border: #E2E8F0;
-    --bank-slate: #475569;
-    --bank-green: #10B981;
+    --bank-navy: #0A0D14;
+    --bank-crimson: #E53935;
+    --bank-canvas: #F5F7FA;
+    --bank-border: #EEF0F3;
+    --bank-slate: #64748B;
+    --bank-green: #00A86B;
+    --bank-mint: #E6F9F1;
   }
 
   * {
@@ -31,12 +32,29 @@
     margin: 0;
   }
 
+  ::selection {
+    background: #B8F1DC;
+    color: #0A0D14;
+  }
+
+  button, a, input, select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .safe-area-bottom {
     padding-bottom: env(safe-area-inset-bottom);
   }
 
   .safe-area-top {
     padding-top: env(safe-area-inset-top);
+  }
+
+  .scroller {
+    scrollbar-width: none;
+  }
+
+  .scroller::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -47,7 +65,7 @@
     min-height: 100vh;
     margin: 0 auto;
     background: #FFFFFF;
-    box-shadow: 0 20px 40px -8px rgb(0 0 0 / 0.16);
+    box-shadow: 0 24px 64px -24px rgb(15 23 42 / 0.22);
   }
 
   @media (max-width: 430px) {
@@ -59,36 +77,51 @@
   }
 
   .btn-primary {
-    @apply bg-[#012169] text-white rounded-xl px-4 py-3 font-semibold text-base transition-all tap:scale-95 active:scale-95 shadow-sm hover:bg-[#001a52];
+    @apply bg-[#0A0D14] text-white rounded-full px-5 py-3.5 font-semibold text-base transition-all active:scale-[0.98] hover:bg-[#1F2937];
   }
 
   .btn-secondary {
-    @apply bg-white text-[#012169] border border-[#E2E8F0] rounded-xl px-4 py-3 font-semibold text-base transition-all tap:scale-95 active:scale-95 hover:bg-[#F4F6F9];
+    @apply bg-[#E6F9F1] text-[#007A54] rounded-full px-5 py-3.5 font-semibold text-base transition-all active:scale-[0.98] hover:bg-[#D5F4E7];
   }
 
   .input-field {
-    @apply w-full px-4 py-3 bg-[#F4F6F9] border border-[#E2E8F0] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#012169]/20 transition-all;
+    @apply w-full px-4 py-3 bg-[#F5F7FA] border border-[#EEF0F3] rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-[#00A86B]/20 transition-all;
   }
 
   .card-surface {
-    @apply bg-white rounded-2xl p-5 shadow-card border border-[#E2E8F0];
+    @apply bg-white rounded-3xl p-5 border border-[#EEF0F3] shadow-card;
   }
 }
 
 @layer utilities {
   .text-balance {
-    @apply text-[#012169] font-bold tabular-nums;
+    @apply text-[#0A0D14] font-bold tabular-nums;
   }
 
   .text-debit {
-    @apply text-[#012169];
+    @apply text-[#0A0D14];
   }
 
   .text-credit {
-    @apply text-[#10B981];
+    @apply text-[#00A86B];
   }
 
   .tap-active {
     @apply active:scale-[0.98] transition-transform duration-200;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-[#EEF0F3];
+  }
+
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
   }
 }

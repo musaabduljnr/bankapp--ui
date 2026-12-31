@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 export const dynamic = 'force-dynamic'
 
@@ -100,27 +100,27 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F6F9] safe-area-top safe-area-bottom">
+    <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
         <header className="px-5 pt-4 pb-2">
           <Link
             href="/"
-            className="w-8 h-8 rounded-2xl bg-[#F4F6F9] flex items-center justify-center text-[#012169] hover:bg-[#E2E8F0] transition-colors"
+            className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
           >
             <svg className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
           </Link>
-          <h1 className="text-lg font-bold text-[#012169]">{isSignUp ? 'Create Account' : 'Welcome Back'}</h1>
+          <h1 className="text-lg font-bold text-[#0A0D14]">{isSignUp ? 'Create Account' : 'Welcome Back'}</h1>
         </header>
 
         <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
           <div className="mt-8 text-center">
-            <div className="w-20 h-20 rounded-full bg-[#012169] flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold">
+            <div className="w-20 h-20 rounded-full bg-[#0A0D14] flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold">
               B
             </div>
-            <h2 className="text-xl font-bold text-[#012169] mb-2">BoA Mobile Banking</h2>
-            <p className="text-[#64748b]">Secure, modern banking at your fingertips</p>
+            <h2 className="text-xl font-bold text-[#0A0D14] mb-2">BoA Mobile Banking</h2>
+            <p className="text-[#64748B]">Secure, modern banking at your fingertips</p>
           </div>
 
           {/* Demo notice */}
@@ -133,15 +133,15 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {isSignUp && (
               <div>
-                <label className="block text-xs font-semibold text-[#64748b] mb-2">Full Name</label>
+                <label className="block text-xs font-semibold text-[#64748B] mb-2">Full Name</label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748b]" />
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
                   <input
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="John Doe"
-                    className="w-full pl-9 pr-4 py-3 bg-[#F4F6F9] border border-[#E2E8F0] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#012169]/20"
+                    className="w-full pl-9 pr-4 py-3 bg-[#F5F7FA] border border-[#EEF0F3] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0A0D14]/20"
                     autoComplete="name"
                   />
                 </div>
@@ -149,15 +149,15 @@ export default function LoginPage() {
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-[#64748b] mb-2">Email</label>
+              <label className="block text-xs font-semibold text-[#64748B] mb-2">Email</label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748b]" />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full pl-9 pr-4 py-3 bg-[#F4F6F9] border border-[#E2E8F0] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#012169]/20"
+                  className="w-full pl-9 pr-4 py-3 bg-[#F5F7FA] border border-[#EEF0F3] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0A0D14]/20"
                   autoComplete={isSignUp ? 'email' : 'username'}
                   autoFocus
                 />
@@ -165,21 +165,21 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#64748b] mb-2">Password</label>
+              <label className="block text-xs font-semibold text-[#64748B] mb-2">Password</label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748b]" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full pl-9 pr-12 py-3 bg-[#F4F6F9] border border-[#E2E8F0] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#012169]/20"
+                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                  className="w-full pl-9 pr-12 py-3 bg-[#F5F7FA] border border-[#EEF0F3] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0A0D14]/20"
                   autoComplete={isSignUp ? 'new-password' : 'current-password'}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] hover:text-[#012169]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#0A0D14]"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -187,14 +187,14 @@ export default function LoginPage() {
             </div>
 
             {error && (
-              <div className="flex items-center gap-2 p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-xl text-[#E31837] text-sm">
+              <div className="flex items-center gap-2 p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-xl text-[#E53935] text-sm">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
             {success && (
-              <div className="flex items-center gap-2 p-3 bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl text-[#10B981] text-sm">
+              <div className="flex items-center gap-2 p-3 bg-[#E6F9F1] border border-[#A7F3D0] rounded-xl text-[#00A86B] text-sm">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{success}</span>
               </div>
@@ -205,8 +205,8 @@ export default function LoginPage() {
               disabled={loading}
               className={`w-full px-4 py-4 rounded-2xl text-base font-semibold text-white transition-all disabled:opacity-50 tap:scale-95 active:scale-95 ${
                 loading
-                  ? 'bg-[#E2E8F0] cursor-not-allowed'
-                  : 'bg-[#012169] hover:bg-[#001a52] shadow-md'
+                  ? 'bg-[#EEF0F3] cursor-not-allowed'
+                  : 'bg-[#0A0D14] hover:bg-[#1F2937] shadow-md'
               }`}
             >
               {loading ? 'Please wait...' : isSignUp ? 'Create Account' : 'Sign In'}
@@ -217,7 +217,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={handleDemoFill}
-              className="w-full px-4 py-3 rounded-2xl text-base font-medium text-[#012169] bg-white border border-[#E2E8F0] hover:bg-[#F4F6F9] transition-all tap:scale-95 active:scale-95"
+              className="w-full px-4 py-3 rounded-2xl text-base font-medium text-[#0A0D14] bg-white border border-[#EEF0F3] hover:bg-[#F5F7FA] transition-all tap:scale-95 active:scale-95"
             >
               Demo Quick Fill
             </button>
@@ -230,16 +230,16 @@ export default function LoginPage() {
                   type="button"
                   onClick={handleSeedDemo}
                   disabled={loading}
-                  className="w-full px-4 py-3 rounded-2xl text-base font-medium text-[#10B981] bg-white border border-[#A7F3D0] hover:bg-[#ECFDF5] transition-all tap:scale-95 active:scale-95"
+                  className="w-full px-4 py-3 rounded-2xl text-base font-medium text-[#00A86B] bg-white border border-[#A7F3D0] hover:bg-[#E6F9F1] transition-all tap:scale-95 active:scale-95"
                 >
                   {loading ? 'Seeding...' : 'Seed Demo Data (after sign in)'}
                 </button>
               </div>
-              <p className="mt-6 text-center text-sm text-[#64748b]">
+              <p className="mt-6 text-center text-sm text-[#64748B]">
                 Don't have an account?{' '}
                 <button
                   onClick={() => setIsSignUp(true)}
-                  className="text-[#012169] font-semibold hover:underline"
+                  className="text-[#0A0D14] font-semibold hover:underline"
                 >
                   Sign Up
                 </button>
@@ -248,23 +248,23 @@ export default function LoginPage() {
           )}
 
           {isSignUp && (
-            <p className="mt-6 text-center text-sm text-[#64748b]">
+            <p className="mt-6 text-center text-sm text-[#64748B]">
               Already have an account?{' '}
               <button
                 onClick={() => setIsSignUp(false)}
-                className="text-[#012169] font-semibold hover:underline"
+                className="text-[#0A0D14] font-semibold hover:underline"
               >
                 Sign In
               </button>
             </p>
           )}
 
-          <div className="mt-8 text-center text-[11px] text-[#64748b]">
+          <div className="mt-8 text-center text-[11px] text-[#64748B]">
             <p>By continuing, you agree to our</p>
             <div className="flex items-center justify-center gap-2 mt-1">
-              <Link href="#" className="text-[#012169] hover:underline">Terms of Service</Link>
-              <span className="text-[#E2E8F0]">•</span>
-              <Link href="#" className="text-[#012169] hover:underline">Privacy Policy</Link>
+              <Link href="#" className="text-[#0A0D14] hover:underline">Terms of Service</Link>
+              <span className="text-[#EEF0F3]">â€¢</span>
+              <Link href="#" className="text-[#0A0D14] hover:underline">Privacy Policy</Link>
             </div>
           </div>
         </main>

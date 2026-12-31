@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { forwardRef } from "react"
 
@@ -29,7 +29,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
       className={`
         relative rounded-full transition-colors duration-300 focus:outline-none
         ${sizes[size]}
-        ${checked ? `bg-[#012169]` : "bg-[#E2E8F0]"}
+        ${checked ? `bg-[#0A0D14]` : "bg-[#EEF0F3]"}
         ${className}
       `}
       {...props}

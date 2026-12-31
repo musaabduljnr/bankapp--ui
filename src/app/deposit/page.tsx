@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import Link from "next/link"
@@ -23,31 +23,31 @@ export default function DepositPage() {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-[#F4F6F9] safe-area-top safe-area-bottom">
+      <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
         <div className="device-frame flex flex-col h-screen">
           <header className="px-5 pt-4 pb-2">
             <Link
               href="/"
-              className="w-8 h-8 rounded-2xl bg-[#F4F6F9] flex items-center justify-center text-[#012169] hover:bg-[#E2E8F0] transition-colors"
+              className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
             >
               <ArrowLeft className="w-4 h-4 rotate-180" />
             </Link>
-            <h1 className="text-lg font-bold text-[#012169]">Deposit</h1>
+            <h1 className="text-lg font-bold text-[#0A0D14]">Deposit</h1>
           </header>
           <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
             <div className="text-center py-20">
-              <div className="w-20 h-20 rounded-full bg-[#10B981]/10 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-10 h-10 text-[#10B981]" />
+              <div className="w-20 h-20 rounded-full bg-[#00A86B]/10 flex items-center justify-center mx-auto mb-4">
+                <CheckCircle2 className="w-10 h-10 text-[#00A86B]" />
               </div>
-              <h2 className="text-xl font-bold text-[#012169] mb-2">
+              <h2 className="text-xl font-bold text-[#0A0D14] mb-2">
                 Deposit Submitted
               </h2>
-              <p className="text-[#64748b] mb-6">
+              <p className="text-[#64748B] mb-6">
                 ${amountNum.toFixed(2)} is pending review.
               </p>
               <button
                 onClick={() => setSuccess(false)}
-                className="px-6 py-2.5 bg-[#012169] text-white rounded-xl font-medium hover:bg-[#001a52] transition-colors tap:scale-95"
+                className="px-6 py-2.5 bg-[#0A0D14] text-white rounded-xl font-medium hover:bg-[#1F2937] transition-colors tap:scale-95"
               >
                 Done
               </button>
@@ -60,22 +60,22 @@ export default function DepositPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F6F9] safe-area-top safe-area-bottom">
+    <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
         <header className="px-5 pt-4 pb-2">
           <Link
             href="/"
-            className="w-8 h-8 rounded-2xl bg-[#F4F6F9] flex items-center justify-center text-[#012169] hover:bg-[#E2E8F0] transition-colors"
+            className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
           >
             <ArrowLeft className="w-4 h-4 rotate-180" />
           </Link>
-          <h1 className="text-lg font-bold text-[#012169]">Deposit</h1>
+          <h1 className="text-lg font-bold text-[#0A0D14]">Deposit</h1>
         </header>
 
         <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
           {step === 1 && (
             <>
-              <h2 className="text-sm font-bold text-[#012169] mb-6">
+              <h2 className="text-sm font-bold text-[#0A0D14] mb-6">
                 Choose Account
               </h2>
               <div className="space-y-3">
@@ -85,20 +85,20 @@ export default function DepositPage() {
                     onClick={() => setAccountId(a.id)}
                     className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${
                       accountId === a.id
-                        ? "bg-[#012169]/05 border-[#012169] shadow-sm"
-                        : "bg-white border-[#E2E8F0]"
+                        ? "bg-[#0A0D14]/05 border-[#0A0D14] shadow-sm"
+                        : "bg-white border-[#EEF0F3]"
                     }`}
                   >
                     <div>
-                      <p className="text-sm font-medium text-[#012169]">
+                      <p className="text-sm font-medium text-[#0A0D14]">
                         {a.name}
                       </p>
-                      <p className="text-[12px] text-[#64748b]">
-                        •••• {a.lastFour}
+                      <p className="text-[12px] text-[#64748B]">
+                        â€¢â€¢â€¢â€¢ {a.lastFour}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-bold text-[#012169] tabular-nums">
+                      <p className="text-sm font-bold text-[#0A0D14] tabular-nums">
                         ${a.balance.toFixed(2)}
                       </p>
                     </div>
@@ -107,11 +107,11 @@ export default function DepositPage() {
               </div>
 
               <div className="mt-8">
-                <h2 className="text-sm font-bold text-[#012169] mb-3 px-1">
+                <h2 className="text-sm font-bold text-[#0A0D14] mb-3 px-1">
                   Enter Check Amount
                 </h2>
                 <div className="relative">
-                  <span className="absolute left-5 top-1/2 -translate-y-1/2 text-[#012169] font-medium text-lg">
+                  <span className="absolute left-5 top-1/2 -translate-y-1/2 text-[#0A0D14] font-medium text-lg">
                     $
                   </span>
                   <input
@@ -119,7 +119,7 @@ export default function DepositPage() {
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="0.00"
-                    className="w-full pl-10 pr-4 py-4 bg-[#F4F6F9] border border-[#E2E8F0] rounded-2xl text-xl focus:outline-none focus:ring-2 focus:ring-[#012169]/20"
+                    className="w-full pl-10 pr-4 py-4 bg-[#F5F7FA] border border-[#EEF0F3] rounded-2xl text-xl focus:outline-none focus:ring-2 focus:ring-[#0A0D14]/20"
                   />
                 </div>
               </div>
@@ -130,8 +130,8 @@ export default function DepositPage() {
                   disabled={!amount || parseFloat(amount) <= 0}
                   className={`w-full px-4 py-4 rounded-2xl text-base font-semibold text-white transition-all disabled:opacity-50 tap:scale-95 active:scale-95 ${
                     amount && parseFloat(amount) > 0
-                      ? "bg-[#E31837] hover:bg-[#c91530] shadow-md"
-                      : "bg-[#E2E8F0] text-[#64748b]"
+                      ? "bg-[#E53935] hover:bg-[#C62828] shadow-md"
+                      : "bg-[#EEF0F3] text-[#64748B]"
                   }`}
                 >
                   Continue
@@ -142,27 +142,27 @@ export default function DepositPage() {
 
           {step === 2 && (
             <>
-              <h2 className="text-sm font-bold text-[#012169] mb-6">
+              <h2 className="text-sm font-bold text-[#0A0D14] mb-6">
                 Capture Check
               </h2>
-              <p className="text-[13px] text-[#64748b] mb-8 text-center">
+              <p className="text-[13px] text-[#64748B] mb-8 text-center">
                 Take clear photos of the front and back of your check
               </p>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-[#012169] mb-3">
+                  <label className="block text-sm font-medium text-[#0A0D14] mb-3">
                     Front of Check
                   </label>
                   <button
                     onClick={() => setFrontCaptured((p) => !p)}
                     className={`h-48 rounded-2xl flex flex-col items-center justify-center gap-2 border-2 transition-all ${
                       frontCaptured
-                        ? "border-[#10B981] bg-[#ECFDF5] text-[#10B981]"
-                        : "border-[#E2E8F0] bg-white text-[#64748b] hover:border-[#012169]"
+                        ? "border-[#00A86B] bg-[#E6F9F1] text-[#00A86B]"
+                        : "border-[#EEF0F3] bg-white text-[#64748B] hover:border-[#0A0D14]"
                     }`}
                   >
-                    <div className="w-10 h-10 rounded-full bg-[#F4F6F9] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-[#F5F7FA] flex items-center justify-center">
                       <Camera className="w-5 h-5" />
                     </div>
                     <span className="text-sm font-medium">
@@ -175,18 +175,18 @@ export default function DepositPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-[#012169] mb-3">
+                  <label className="block text-sm font-medium text-[#0A0D14] mb-3">
                     Back of Check
                   </label>
                   <button
                     onClick={() => setBackCaptured((p) => !p)}
                     className={`h-48 rounded-2xl flex flex-col items-center justify-center gap-2 border-2 transition-all ${
                       backCaptured
-                        ? "border-[#10B981] bg-[#ECFDF5] text-[#10B981]"
-                        : "border-[#E2E8F0] bg-white text-[#64748b] hover:border-[#012169]"
+                        ? "border-[#00A86B] bg-[#E6F9F1] text-[#00A86B]"
+                        : "border-[#EEF0F3] bg-white text-[#64748B] hover:border-[#0A0D14]"
                     }`}
                   >
-                    <div className="w-10 h-10 rounded-full bg-[#F4F6F9] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-[#F5F7FA] flex items-center justify-center">
                       <Camera className="w-5 h-5" />
                     </div>
                     <span className="text-sm font-medium">
@@ -205,8 +205,8 @@ export default function DepositPage() {
                   disabled={!(frontCaptured && backCaptured)}
                   className={`w-full px-4 py-4 rounded-2xl text-base font-semibold text-white transition-all disabled:opacity-50 tap:scale-95 active:scale-95 ${
                     frontCaptured && backCaptured
-                      ? "bg-[#012169] hover:bg-[#001a52] shadow-md"
-                      : "bg-[#E2E8F0] text-[#64748b]"
+                      ? "bg-[#0A0D14] hover:bg-[#1F2937] shadow-md"
+                      : "bg-[#EEF0F3] text-[#64748B]"
                   }`}
                 >
                   Continue
@@ -217,19 +217,19 @@ export default function DepositPage() {
 
           {step === 3 && (
             <>
-              <h2 className="text-sm font-bold text-[#012169] mb-2">
+              <h2 className="text-sm font-bold text-[#0A0D14] mb-2">
                 Review Deposit
               </h2>
-              <div className="bg-[#F4F6F9] rounded-2xl p-5 border border-[#E2E8F0] mb-8">
+              <div className="bg-[#F5F7FA] rounded-2xl p-5 border border-[#EEF0F3] mb-8">
                 <div className="flex justify-between items-center mb-3">
-                  <span className="text-sm text-[#64748b]">Account</span>
-                  <span className="text-sm font-medium text-[#012169]">
-                    {account.name} •••• {account.lastFour}
+                  <span className="text-sm text-[#64748B]">Account</span>
+                  <span className="text-sm font-medium text-[#0A0D14]">
+                    {account.name} â€¢â€¢â€¢â€¢ {account.lastFour}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-[#64748b]">Amount</span>
-                  <span className="text-sm font-bold text-[#012169] tabular-nums">
+                  <span className="text-sm text-[#64748B]">Amount</span>
+                  <span className="text-sm font-bold text-[#0A0D14] tabular-nums">
                     ${amountNum.toFixed(2)}
                   </span>
                 </div>
@@ -237,7 +237,7 @@ export default function DepositPage() {
 
               <button
                 onClick={() => setStep(4)}
-                className="w-full px-4 py-4 rounded-2xl text-base font-semibold text-white bg-[#012169] hover:bg-[#001a52] shadow-sm tap:scale-95 transition-all"
+                className="w-full px-4 py-4 rounded-2xl text-base font-semibold text-white bg-[#0A0D14] hover:bg-[#1F2937] shadow-sm tap:scale-95 transition-all"
               >
                 Submit Deposit
               </button>
@@ -246,18 +246,18 @@ export default function DepositPage() {
 
           {step === 4 && (
             <div className="text-center py-20">
-              <div className="w-20 h-20 rounded-full bg-[#10B981]/10 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-10 h-10 text-[#10B981]" />
+              <div className="w-20 h-20 rounded-full bg-[#00A86B]/10 flex items-center justify-center mx-auto mb-4">
+                <CheckCircle2 className="w-10 h-10 text-[#00A86B]" />
               </div>
-              <h2 className="text-xl font-bold text-[#012169] mb-2">
+              <h2 className="text-xl font-bold text-[#0A0D14] mb-2">
                 Deposit Submitted
               </h2>
-              <p className="text-[#64748b] mb-6">
+              <p className="text-[#64748B] mb-6">
                 ${amountNum.toFixed(2)} is pending review.
               </p>
               <button
                 onClick={() => setSuccess(true)}
-                className="px-6 py-2.5 bg-[#012169] text-white rounded-xl font-medium hover:bg-[#001a52] transition-colors tap:scale-95"
+                className="px-6 py-2.5 bg-[#0A0D14] text-white rounded-xl font-medium hover:bg-[#1F2937] transition-colors tap:scale-95"
               >
                 Done
               </button>

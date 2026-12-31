@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Eye, EyeOff, ChevronRight } from "lucide-react"
 import { Account } from "@/data/mockBankData"
@@ -18,7 +18,7 @@ export default function AccountCard({
   onPress,
 }: AccountCardProps) {
   const isCredit = account.type === "credit_card"
-  const displayBalance = balancesHidden ? "•••••" : account.balance.toFixed(2)
+  const displayBalance = balancesHidden ? "â€¢â€¢â€¢â€¢â€¢" : account.balance.toFixed(2)
 
   const progress =
     isCredit && account.availableCredit !== undefined && account.creditLimit
@@ -27,16 +27,16 @@ export default function AccountCard({
 
   return (
     <div
-      className="bg-white rounded-2xl p-5 shadow-card border border-[#E2E8F0] tap:scale-[0.98] active:scale-[0.98] transition-transform duration-200"
+      className="bg-white rounded-3xl p-5 shadow-card border border-[#EEF0F3] active:scale-[0.98] transition-transform duration-200"
       onClick={onPress}
     >
       <div className="flex items-start justify-between mb-3">
         <div>
-          <h3 className="text-sm font-semibold text-[#012169]">
+          <h3 className="text-sm font-semibold text-[#0A0D14]">
             {account.name}
           </h3>
-          <p className="text-[12px] text-[#64748b] mt-0.5">
-            •••• {account.lastFour}
+          <p className="text-[12px] text-[#64748B] mt-0.5">
+            â€¢â€¢â€¢â€¢ {account.lastFour}
           </p>
         </div>
         <Button
@@ -57,7 +57,7 @@ export default function AccountCard({
       </div>
 
       <div className="flex items-baseline gap-2 mb-3">
-        <span className="text-3xl font-bold text-[#012169] tabular-nums">
+        <span className="text-3xl font-bold text-[#0A0D14] tracking-tight tabular-nums">
           ${displayBalance}
         </span>
       </div>
@@ -65,16 +65,16 @@ export default function AccountCard({
       {isCredit && account.availableCredit !== undefined && account.creditLimit ? (
         <>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] text-[#64748b] font-medium">
+            <span className="text-[11px] text-[#64748B] font-medium">
               Available Credit
             </span>
-            <span className="text-[11px] font-bold text-[#012169]">
+            <span className="text-[11px] font-bold text-[#0A0D14]">
               ${account.availableCredit.toFixed(2)}
             </span>
           </div>
-          <div className="w-full bg-[#E2E8F0] rounded-full h-1.5 overflow-hidden mb-3">
+          <div className="w-full bg-[#EEF0F3] rounded-full h-1.5 overflow-hidden mb-3">
             <div
-              className="bg-[#012169] h-full rounded-full"
+              className="bg-[#00A86B] h-full rounded-full"
               style={{ width: `${Math.min(progress, 100)}%` }}
             />
           </div>
@@ -82,14 +82,14 @@ export default function AccountCard({
       ) : null}
 
       <footer
-        className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between"
+        className="pt-3 border-t border-[#EEF0F3] flex items-center justify-between"
       >
         {isCredit ? (
-          <Button variant="ghost" size="sm" className="text-[#E31837] hover:text-[#c91530]">
-            Pay Card <ChevronRight size={14} className="text-[#E31837] shrink-0" />
+          <Button variant="ghost" size="sm" className="text-[#E53935] hover:text-[#C62828]">
+            Pay Card <ChevronRight size={14} className="text-[#E53935] shrink-0" />
           </Button>
         ) : (
-          <span className="text-[11px] text-[#64748b]">
+          <span className="text-[11px] text-[#64748B]">
             Available: ${account.balance.toFixed(2)}
           </span>
         )}

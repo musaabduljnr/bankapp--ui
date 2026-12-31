@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { forwardRef } from "react"
 
@@ -11,17 +11,17 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants = {
-  primary: "bg-[#012169] hover:bg-[#001a52] text-white shadow-sm",
-  secondary: "bg-[#E31837] hover:bg-[#c91530] text-white shadow-md",
-  outline: "bg-white border border-[#E2E8F0] text-[#64748b] hover:bg-[#F4F6F9]",
-  ghost: "bg-[#F4F6F9] text-[#012169] hover:bg-[#E2E8F0]",
-  danger: "bg-[#FEF2F2] text-[#E31837] border border-[#FECACA] hover:bg-[#FEE2E2]",
+  primary: "bg-[#0A0D14] hover:bg-[#1F2937] text-white",
+  secondary: "bg-[#00A86B] hover:bg-[#008F5B] text-white",
+  outline: "bg-white border border-[#EEF0F3] text-[#64748B] hover:bg-[#F5F7FA]",
+  ghost: "bg-[#F5F7FA] text-[#0A0D14] hover:bg-[#EEF0F3]",
+  danger: "bg-[#FEECEC] text-[#E53935] border border-[#FDD5D5] hover:bg-[#FDDDDD]",
 }
 
 const sizes = {
-  sm: "px-3 py-2 rounded-xl text-sm",
-  md: "px-4 py-3 rounded-xl text-base",
-  lg: "px-4 py-4 rounded-2xl text-base",
+  sm: "px-3 py-2 rounded-full text-sm",
+  md: "px-5 py-3 rounded-full text-base",
+  lg: "px-5 py-4 rounded-full text-base",
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -40,7 +40,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       disabled={disabled || loading}
       className={`
         flex items-center justify-center gap-2
-        font-medium transition-all duration-200 tap:scale-95 active:scale-95
+        font-semibold transition-all duration-200 active:scale-[0.98]
         disabled:opacity-50 disabled:pointer-events-none
         ${variants[variant]}
         ${sizes[size]}
