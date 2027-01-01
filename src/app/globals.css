@@ -25,11 +25,16 @@
   body {
     background-color: var(--bank-canvas);
     color: var(--bank-navy);
+    font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
     font-feature-settings: "tnum" 1, "lnum" 1;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
   }
 
   ::selection {

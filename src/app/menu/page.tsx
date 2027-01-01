@@ -35,16 +35,20 @@ export default function MenuPage() {
     <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
         <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
-          <Link
-            href="/"
-            className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
-          >
-            <ChevronRight className="w-4 h-4 rotate-180" />
-          </Link>
-          <h1 className="text-lg font-bold text-[#0A0D14]">Menu</h1>
+          <div className="grid grid-cols-[40px_1fr_40px] items-center">
+            <Link
+              href="/"
+              className="w-10 h-10 rounded-full bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors tap-active"
+              aria-label="Back to dashboard"
+            >
+              <ChevronRight className="w-4 h-4 rotate-180" />
+            </Link>
+            <h1 className="text-lg font-bold tracking-tight text-[#0A0D14] text-center">Menu</h1>
+            <span />
+          </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
+        <main className="flex-1 overflow-y-auto px-5 pt-5 pb-24 scroller">
           {/* Profile section (also rendered in drawer) */}
           <section className="mb-6 bg-white rounded-2xl p-5 shadow-card border border-[#EEF0F3]">
             <div className="flex items-center gap-4 mb-5">
@@ -121,7 +125,7 @@ export default function MenuPage() {
             <h2 className="text-sm font-bold text-[#0A0D14] mb-4 px-1">Statements</h2>
             <div className="space-y-2">
               {STATEMENTS.map((s) => (
-                <Button key={s.id} variant="outline" size="sm" className="w-full text-left" style={{ paddingLeft: 16, paddingRight: 16 }}>
+                <Button key={s.id} variant="outline" size="sm" className="w-full !justify-between text-left" style={{ paddingLeft: 16, paddingRight: 16 }}>
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14]">
                       <FileText className="w-4 h-4" />
@@ -161,23 +165,23 @@ export default function MenuPage() {
               <p className="text-[13px] text-[#64748B] text-center mb-6">{USER.email}</p>
 
               <div className="space-y-1 mb-8">
-                <Button variant="ghost" size="md" onClick={() => setDrawerOpen(false)} className="w-full flex items-center gap-3 text-left bg-[#F5F7FA] text-[#0A0D14] font-medium text-sm hover:bg-[#EEF0F3]">
+                <Button variant="ghost" size="md" onClick={() => setDrawerOpen(false)} className="w-full !justify-start flex items-center gap-3 text-left bg-[#F5F7FA] text-[#0A0D14] font-medium text-sm hover:bg-[#EEF0F3]">
                   <User className="w-4 h-4" />
                   Profile & Settings
                 </Button>
-                <Button variant="outline" size="md" className="w-full flex items-center gap-3 text-left bg-white text-[#0A0D14] font-medium text-sm border-[#0A0D14] hover:bg-[#F5F7FA]">
+                <Button variant="outline" size="md" className="w-full !justify-start flex items-center gap-3 text-left bg-white text-[#0A0D14] font-medium text-sm border-[#0A0D14] hover:bg-[#F5F7FA]">
                   <Shield className="w-4 h-4" />
                   Security
                 </Button>
-                <Button variant="outline" size="md" className="w-full flex items-center gap-3 text-left bg-white text-[#0A0D14] font-medium text-sm border-[#0A0D14] hover:bg-[#F5F7FA]">
+                <Button variant="outline" size="md" className="w-full !justify-start flex items-center gap-3 text-left bg-white text-[#0A0D14] font-medium text-sm border-[#0A0D14] hover:bg-[#F5F7FA]">
                   <FileText className="w-4 h-4" />
                   Statements
                 </Button>
-                <Button variant="outline" size="md" className="w-full flex items-center gap-3 text-left bg-white text-[#0A0D14] font-medium text-sm border-[#0A0D14] hover:bg-[#F5F7FA]">
+                <Button variant="outline" size="md" className="w-full !justify-start flex items-center gap-3 text-left bg-white text-[#0A0D14] font-medium text-sm border-[#0A0D14] hover:bg-[#F5F7FA]">
                   <Bell className="w-4 h-4" />
                   Notifications
                 </Button>
-                <Button variant="danger" size="md" className="w-full flex items-center gap-3 text-left bg-[#FEF2F2] text-[#E53935] border-[#FECACA] hover:bg-[#FEE2E2]">
+                <Button variant="danger" size="md" className="w-full !justify-start flex items-center gap-3 text-left bg-[#FEF2F2] text-[#E53935] border-[#FECACA] hover:bg-[#FEE2E2]">
                   <LogOut className="w-4 h-4" />
                   Log Out
                 </Button>

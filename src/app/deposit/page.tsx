@@ -26,15 +26,19 @@ export default function DepositPage() {
       <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
         <div className="device-frame flex flex-col h-screen">
           <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
-            <Link
-              href="/"
-              className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4 rotate-180" />
-            </Link>
-            <h1 className="text-lg font-bold text-[#0A0D14]">Deposit</h1>
+            <div className="grid grid-cols-[40px_1fr_40px] items-center">
+              <Link
+                href="/"
+                className="w-10 h-10 rounded-full bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors tap-active"
+                aria-label="Back to dashboard"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </Link>
+              <h1 className="text-lg font-bold tracking-tight text-[#0A0D14] text-center">Deposit</h1>
+              <span />
+            </div>
           </header>
-          <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
+          <main className="flex-1 overflow-y-auto px-5 pt-5 pb-24 scroller">
             <div className="text-center py-20">
               <div className="w-20 h-20 rounded-full bg-[#00A86B]/10 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-10 h-10 text-[#00A86B]" />
@@ -47,7 +51,7 @@ export default function DepositPage() {
               </p>
               <button
                 onClick={() => setSuccess(false)}
-                className="px-6 py-2.5 bg-[#0A0D14] text-white rounded-xl font-medium hover:bg-[#1F2937] transition-colors tap:scale-95"
+                className="px-6 py-2.5 bg-[#0A0D14] text-white rounded-xl font-medium hover:bg-[#1F2937] active:scale-[0.98] transition-all"
               >
                 Done
               </button>
@@ -63,16 +67,20 @@ export default function DepositPage() {
     <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
         <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
-          <Link
-            href="/"
-            className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4 rotate-180" />
-          </Link>
-          <h1 className="text-lg font-bold text-[#0A0D14]">Deposit</h1>
+          <div className="grid grid-cols-[40px_1fr_40px] items-center">
+            <Link
+              href="/"
+              className="w-10 h-10 rounded-full bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors tap-active"
+              aria-label="Back to dashboard"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+            <h1 className="text-lg font-bold tracking-tight text-[#0A0D14] text-center">Deposit</h1>
+            <span />
+          </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
+        <main className="flex-1 overflow-y-auto px-5 pt-5 pb-24 scroller">
           {step === 1 && (
             <>
               <h2 className="text-sm font-bold text-[#0A0D14] mb-6">
@@ -128,7 +136,7 @@ export default function DepositPage() {
                 <button
                   onClick={() => setStep(2)}
                   disabled={!amount || parseFloat(amount) <= 0}
-                  className={`w-full px-4 py-4 rounded-2xl text-base font-semibold text-white transition-all disabled:opacity-50 tap:scale-95 active:scale-95 ${
+                  className={`w-full px-4 py-4 rounded-2xl text-base font-semibold text-white transition-all active:scale-[0.98] disabled:opacity-50 ${
                     amount && parseFloat(amount) > 0
                       ? "bg-[#E53935] hover:bg-[#C62828] shadow-md"
                       : "bg-[#EEF0F3] text-[#64748B]"
@@ -203,7 +211,7 @@ export default function DepositPage() {
                 <button
                   onClick={() => setStep(3)}
                   disabled={!(frontCaptured && backCaptured)}
-                  className={`w-full px-4 py-4 rounded-2xl text-base font-semibold text-white transition-all disabled:opacity-50 tap:scale-95 active:scale-95 ${
+                  className={`w-full px-4 py-4 rounded-2xl text-base font-semibold text-white transition-all active:scale-[0.98] disabled:opacity-50 ${
                     frontCaptured && backCaptured
                       ? "bg-[#0A0D14] hover:bg-[#1F2937] shadow-md"
                       : "bg-[#EEF0F3] text-[#64748B]"
@@ -237,7 +245,7 @@ export default function DepositPage() {
 
               <button
                 onClick={() => setStep(4)}
-                className="w-full px-4 py-4 rounded-2xl text-base font-semibold text-white bg-[#0A0D14] hover:bg-[#1F2937] shadow-sm tap:scale-95 transition-all"
+                className="w-full px-4 py-4 rounded-2xl text-base font-semibold text-white bg-[#0A0D14] hover:bg-[#1F2937] shadow-sm active:scale-[0.98] transition-all"
               >
                 Submit Deposit
               </button>
@@ -257,7 +265,7 @@ export default function DepositPage() {
               </p>
               <button
                 onClick={() => setSuccess(true)}
-                className="px-6 py-2.5 bg-[#0A0D14] text-white rounded-xl font-medium hover:bg-[#1F2937] transition-colors tap:scale-95"
+                className="px-6 py-2.5 bg-[#0A0D14] text-white rounded-xl font-medium hover:bg-[#1F2937] active:scale-[0.98] transition-all"
               >
                 Done
               </button>

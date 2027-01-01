@@ -21,7 +21,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["Manrope", "Avenir Next", "Segoe UI", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       boxShadow: {
         card: "0 8px 24px -14px rgb(15 23 42 / 0.12)",

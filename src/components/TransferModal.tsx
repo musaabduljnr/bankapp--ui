@@ -182,7 +182,7 @@ export default function TransferModal({
                         if (isValid) setStep(2)
                       }}
                       disabled={!isValid}
-                      className={`w-full px-4 py-3 rounded-xl text-base font-semibold text-white transition-all disabled:opacity-50 tap:scale-95 ${
+                      className={`w-full px-4 py-3 rounded-xl text-base font-semibold text-white transition-all active:scale-[0.98] disabled:opacity-50 ${
                         isValid
                           ? "bg-[#E53935] hover:bg-[#C62828] shadow-md"
                           : "bg-[#EEF0F3] text-[#64748B]"
@@ -233,7 +233,7 @@ export default function TransferModal({
                       setStep(3)
                     }, 800)
                   }}
-                  className="w-full px-4 py-3 rounded-xl text-base font-semibold text-white bg-[#0A0D14] hover:bg-[#1F2937] shadow-sm tap:scale-95 transition-all"
+                  className="w-full px-4 py-3 rounded-xl text-base font-semibold text-white bg-[#0A0D14] hover:bg-[#1F2937] shadow-sm active:scale-[0.98] transition-all"
                 >
                   Confirm Transfer
                 </button>
@@ -260,7 +260,7 @@ export default function TransferModal({
                     })
                     onClose()
                   }}
-                  className="w-full px-4 py-3 rounded-xl text-base font-semibold text-white bg-[#0A0D14] hover:bg-[#1F2937] shadow-sm tap:scale-95 transition-all"
+                  className="w-full px-4 py-3 rounded-xl text-base font-semibold text-white bg-[#0A0D14] hover:bg-[#1F2937] shadow-sm active:scale-[0.98] transition-all"
                 >
                   Done
                 </button>

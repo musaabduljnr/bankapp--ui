@@ -103,18 +103,22 @@ export default function LoginPage() {
     <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
         <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
-          <Link
-            href="/"
-            className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
-          >
-            <svg className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-          </Link>
-          <h1 className="text-lg font-bold text-[#0A0D14]">{isSignUp ? 'Create Account' : 'Welcome Back'}</h1>
+          <div className="grid grid-cols-[40px_1fr_40px] items-center">
+            <Link
+              href="/"
+              className="w-10 h-10 rounded-full bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors tap-active"
+              aria-label="Back to dashboard"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+            </Link>
+            <h1 className="text-lg font-bold tracking-tight text-[#0A0D14] text-center">{isSignUp ? 'Create Account' : 'Welcome Back'}</h1>
+            <span />
+          </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
+        <main className="flex-1 overflow-y-auto px-5 pt-5 pb-24 scroller">
           <div className="mt-8 text-center">
             <div className="w-20 h-20 rounded-full bg-[#0A0D14] flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold">
               B
@@ -203,7 +207,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className={`w-full px-4 py-4 rounded-2xl text-base font-semibold text-white transition-all disabled:opacity-50 tap:scale-95 active:scale-95 ${
+              className={`w-full px-4 py-4 rounded-2xl text-base font-semibold text-white transition-all active:scale-[0.98] disabled:opacity-50 ${
                 loading
                   ? 'bg-[#EEF0F3] cursor-not-allowed'
                   : 'bg-[#0A0D14] hover:bg-[#1F2937] shadow-md'
@@ -217,7 +221,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={handleDemoFill}
-              className="w-full px-4 py-3 rounded-2xl text-base font-medium text-[#0A0D14] bg-white border border-[#EEF0F3] hover:bg-[#F5F7FA] transition-all tap:scale-95 active:scale-95"
+              className="w-full px-4 py-3 rounded-2xl text-base font-medium text-[#0A0D14] bg-white border border-[#EEF0F3] hover:bg-[#F5F7FA] active:scale-[0.98] transition-all"
             >
               Demo Quick Fill
             </button>
@@ -230,7 +234,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={handleSeedDemo}
                   disabled={loading}
-                  className="w-full px-4 py-3 rounded-2xl text-base font-medium text-[#00A86B] bg-white border border-[#A7F3D0] hover:bg-[#E6F9F1] transition-all tap:scale-95 active:scale-95"
+                  className="w-full px-4 py-3 rounded-2xl text-base font-medium text-[#00A86B] bg-white border border-[#A7F3D0] hover:bg-[#E6F9F1] active:scale-[0.98] transition-all"
                 >
                   {loading ? 'Seeding...' : 'Seed Demo Data (after sign in)'}
                 </button>

@@ -53,16 +53,20 @@ export default function CardsPage() {
     <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
       <div className="device-frame flex flex-col h-screen">
         <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
-          <Link
-            href="/"
-            className="w-8 h-8 rounded-2xl bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors"
-          >
-            <ChevronLeft className="w-4 h-4 rotate-180" />
-          </Link>
-          <h1 className="text-lg font-bold text-[#0A0D14]">Cards</h1>
+          <div className="grid grid-cols-[40px_1fr_40px] items-center">
+            <Link
+              href="/"
+              className="w-10 h-10 rounded-full bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors tap-active"
+              aria-label="Back to dashboard"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </Link>
+            <h1 className="text-lg font-bold tracking-tight text-[#0A0D14] text-center">Cards</h1>
+            <span />
+          </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto px-5 pb-24 scroller">
+        <main className="flex-1 overflow-y-auto px-5 pt-5 pb-24 scroller">
           <div className="mb-6 relative">
             <div className="flex items-center justify-between mb-2">
               <h2 className="text-sm font-bold text-[#0A0D14]">Your Cards</h2>
