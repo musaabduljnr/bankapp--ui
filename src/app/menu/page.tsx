@@ -53,7 +53,7 @@ export default function MenuPage() {
         <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
           <div className="grid grid-cols-[40px_1fr_40px] items-center">
             <Link
-              href="/"
+              href="/dashboard"
               className="w-10 h-10 rounded-full bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors tap-active"
               aria-label="Back to dashboard"
             >
@@ -81,7 +81,7 @@ export default function MenuPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <Link href="/" className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F5F7FA] text-[#0A0D14] text-sm font-medium transition-colors hover:bg-[#EEF0F3]">
+              <Link href="/dashboard" className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F5F7FA] text-[#0A0D14] text-sm font-medium transition-colors hover:bg-[#EEF0F3]">
                 <User className="w-4 h-4" />
                 Profile
               </Link>

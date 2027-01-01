@@ -29,7 +29,7 @@ export default function ActivityPage() {
         <header className="px-5 pt-5 pb-4 bg-white border-b border-[#EEF0F3]">
           <div className="grid grid-cols-[40px_1fr_40px] items-center">
           <Link
-            href="/"
+            href="/dashboard"
             className="w-10 h-10 rounded-full bg-[#F5F7FA] flex items-center justify-center text-[#0A0D14] hover:bg-[#EEF0F3] transition-colors tap-active"
             aria-label="Back to dashboard"
           >

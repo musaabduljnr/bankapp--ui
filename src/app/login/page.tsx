@@ -10,13 +10,15 @@ import { useAuth } from '@/lib/auth'
 
 export default function LoginPage() {
   const router = useRouter()
-  const [redirectTo, setRedirectTo] = useState<string>('/')
+  const [redirectTo, setRedirectTo] = useState<string>('/dashboard')
+  const [demoContext, setDemoContext] = useState(false)
   const { signUp, signIn, seedDemoData } = useAuth()
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search)
-      setRedirectTo(params.get('redirect') || '/')
+      setRedirectTo(params.get('redirect') || '/dashboard')
+      setDemoContext(params.get('demo') === 'true')
     }
   }, [])
   const [isSignUp, setIsSignUp] = useState(false)
@@ -87,7 +89,7 @@ export default function LoginPage() {
     try {
       const { error } = await seedDemoData()
       if (error) throw error
-      router.push('/')
+      router.push('/dashboard')
       router.refresh()
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Failed to seed demo data'
@@ -124,6 +126,12 @@ export default function LoginPage() {
             <h2 className="text-xl font-bold text-[#0A0D14] mb-2">BoA Mobile Banking</h2>
             <p className="text-[#64748B]">Secure, modern banking at your fingertips</p>
           </div>
+
+          {demoContext && (
+            <div className="mt-6 rounded-xl border border-[#A7F3D0] bg-[#E6F9F1] p-3 text-center text-xs text-[#007A54]">
+              Demo preview: create a test account or sign in to explore the app.
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             {isSignUp && (
