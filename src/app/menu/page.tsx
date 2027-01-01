@@ -2,8 +2,10 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import BottomNav from "@/components/BottomNav"
 import { USER } from "@/data/mockBankData"
+import { useAuth } from "@/lib/auth"
 import {
   LogOut,
   User,
@@ -26,10 +28,24 @@ const STATEMENTS = [
 ]
 
 export default function MenuPage() {
+  const router = useRouter()
+  const { signOut } = useAuth()
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [signingOut, setSigningOut] = useState(false)
   const [biometric, setBiometric] = useState(true)
   const [notifications, setNotifications] = useState(true)
   const [darkMode, setDarkMode] = useState(false)
+
+  const handleSignOut = async () => {
+    setSigningOut(true)
+    try {
+      await signOut()
+    } finally {
+      router.replace("/login")
+      router.refresh()
+      setSigningOut(false)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-[#F5F7FA] safe-area-top safe-area-bottom">
@@ -143,9 +159,9 @@ export default function MenuPage() {
 
           {/* Logout */}
           <div className="mt-8">
-            <Button variant="danger" size="md" className="w-full flex items-center justify-center gap-2">
+            <Button variant="danger" size="md" className="w-full flex items-center justify-center gap-2" onClick={handleSignOut} disabled={signingOut}>
               <LogOut className="w-4 h-4" />
-              Log Out
+              {signingOut ? "Signing out..." : "Log Out"}
             </Button>
           </div>
         </main>
@@ -181,7 +197,7 @@ export default function MenuPage() {
                   <Bell className="w-4 h-4" />
                   Notifications
                 </Button>
-                <Button variant="danger" size="md" className="w-full !justify-start flex items-center gap-3 text-left bg-[#FEF2F2] text-[#E53935] border-[#FECACA] hover:bg-[#FEE2E2]">
+                <Button variant="danger" size="md" className="w-full !justify-start flex items-center gap-3 text-left bg-[#FEF2F2] text-[#E53935] border-[#FECACA] hover:bg-[#FEE2E2]" onClick={handleSignOut} disabled={signingOut}>
                   <LogOut className="w-4 h-4" />
                   Log Out
                 </Button>

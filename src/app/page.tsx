@@ -5,9 +5,18 @@ import Link from "next/link"
 import { Bell, Eye, EyeOff, Copy, Send, Upload, CreditCard, History, ReceiptText, ChevronDown } from "lucide-react"
 import BottomNav from "@/components/BottomNav"
 import TransactionList from "@/components/TransactionList"
+import ProtectedRoute from "@/components/ProtectedRoute"
 import { ACCOUNTS, TRANSACTIONS } from "@/data/mockBankData"
 
 export default function HomePage() {
+  return (
+    <ProtectedRoute>
+      <Dashboard />
+    </ProtectedRoute>
+  )
+}
+
+function Dashboard() {
   const [balancesHidden, setBalancesHidden] = useState(false)
   const [copied, setCopied] = useState(false)
   const [selectedAccountId, setSelectedAccountId] = useState(ACCOUNTS[0].id)

@@ -70,17 +70,15 @@ export default function LoginPage() {
         router.refresh()
       }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'An error occurred'
+      const message = err instanceof Error
+        ? err.message === 'Invalid login credentials'
+          ? 'Invalid login credentials. Check your email/password, or create an account and verify your email first.'
+          : err.message
+        : 'An error occurred'
       setError(message)
     } finally {
       setLoading(false)
     }
-  }
-
-  const handleDemoFill = () => {
-    setEmail('demo@example.com')
-    setPassword('demo1234')
-    if (isSignUp) setFullName('Demo User')
   }
 
   const handleSeedDemo = async () => {
@@ -125,13 +123,6 @@ export default function LoginPage() {
             </div>
             <h2 className="text-xl font-bold text-[#0A0D14] mb-2">BoA Mobile Banking</h2>
             <p className="text-[#64748B]">Secure, modern banking at your fingertips</p>
-          </div>
-
-          {/* Demo notice */}
-          <div className="mt-6 mb-4 p-3 bg-[#FFF3E0] border border-[#FFE0B2] rounded-xl">
-            <p className="text-xs text-[#E65100] text-center">
-              <strong>Demo Mode:</strong> Use the "Demo Quick Fill" button below for instant access, or create a real account.
-            </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
@@ -216,16 +207,6 @@ export default function LoginPage() {
               {loading ? 'Please wait...' : isSignUp ? 'Create Account' : 'Sign In'}
             </button>
           </form>
-
-          <div className="mt-6">
-            <button
-              type="button"
-              onClick={handleDemoFill}
-              className="w-full px-4 py-3 rounded-2xl text-base font-medium text-[#0A0D14] bg-white border border-[#EEF0F3] hover:bg-[#F5F7FA] active:scale-[0.98] transition-all"
-            >
-              Demo Quick Fill
-            </button>
-          </div>
 
           {!isSignUp && (
             <>
