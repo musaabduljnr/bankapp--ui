@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { usePathname } from "next/navigation"
 import Link from "next/link"
@@ -11,7 +11,7 @@ import {
   MoreHorizontal,
   CheckCircle2,
 } from "lucide-react"
-import { TabId, TABS } from "@/data/mockBankData"
+import { TabId, NAV_TABS } from "@/lib/navigation"
 
 const ICON_MAP: Record<string, React.ElementType> = {
   LayoutGrid,
@@ -25,7 +25,16 @@ export default function BottomNav() {
   const pathname = usePathname()
   const [checkTab, setCheckTab] = useState<TabId | null>(null)
 
-  const activeTab = TABS.find((t) => pathname === `/${t.id}`)?.id ?? "accounts"
+  const activeTab: TabId =
+    pathname === "/transfer"
+      ? "transfer"
+      : pathname === "/deposit"
+        ? "deposit"
+        : pathname === "/cards"
+          ? "cards"
+          : pathname === "/menu"
+            ? "menu"
+            : "dashboard"
 
   const handleTabPress = (id: TabId) => {
     setCheckTab(id)
@@ -33,19 +42,19 @@ export default function BottomNav() {
   }
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 safe-area-bottom">
-      <div className="mx-auto max-w-[430px] w-full px-4 pb-4 pt-3">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 safe-area-bottom pointer-events-none">
+      <div className="mx-auto max-w-[430px] w-full px-4 pb-4 pt-3 pointer-events-auto">
         <div
-          className="flex items-center justify-between bg-white/90 backdrop-blur-xl rounded-[28px] p-2 shadow-card border border-white/70"
+          className="flex items-center justify-between bg-white/95 rounded-[28px] p-2 shadow-card border border-white/70 glass-blur"
         >
-          {TABS.map((tab) => {
+          {NAV_TABS.map((tab) => {
             const isActive = activeTab === tab.id
             const isChecking = checkTab === tab.id
             const Icon = ICON_MAP[tab.icon]
             return (
               <Link
                 key={tab.id}
-              href={tab.id === "accounts" ? "/" : `/${tab.id}`}
+                href={tab.href}
                 onClick={() => handleTabPress(tab.id)}
                 className="flex-1 flex flex-col items-center justify-center px-2 py-1.5 transition-all duration-200 active:scale-[0.98]"
               >
@@ -60,7 +69,7 @@ export default function BottomNav() {
                     className={`w-5 h-5 ${isActive ? "text-[#007A54]" : "text-[#64748B]"}`}
                   />
                   {isChecking && isActive && (
-                    <CheckCircle2 className="w-3 h-3 text-[#00A86B]" />
+                    <CheckCircle2 className="w-3 h-3 text-[#00A86B] absolute -top-0.5 -right-0.5" />
                   )}
                 </div>
                 <span

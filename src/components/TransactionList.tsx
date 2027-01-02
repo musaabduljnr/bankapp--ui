@@ -1,13 +1,15 @@
-﻿"use client"
+"use client"
 
-import {
-  Transaction,
-  ACCOUNTS,
-} from "@/data/mockBankData"
 import Link from "next/link"
 import { useState } from "react"
-import { Search, Filter, ChevronRight } from "lucide-react"
-import { Button } from "@/components/ui/Button"
+import { Search, ChevronRight, Inbox } from "lucide-react"
+import { Transaction } from "@/types/supabase"
+import {
+  formatCategoryLabel,
+  formatCurrency,
+  formatTransactionDate,
+  getCategoryIcon,
+} from "@/lib/format"
 
 interface TransactionListProps {
   transactions: Transaction[]
@@ -22,20 +24,24 @@ export default function TransactionList({
   const [search, setSearch] = useState("")
 
   const filtered = transactions.filter((tx) => {
+    const amount = Number(tx.amount ?? 0)
+    const isCredit = amount >= 0
     const matchFilter =
       filter === "all"
         ? true
         : filter === "income"
-          ? tx.type === "credit"
-          : tx.type === "debit"
+          ? isCredit
+          : !isCredit
+    const query = search.trim().toLowerCase()
     const matchSearch =
-      tx.merchant.toLowerCase().includes(search.toLowerCase()) ||
-      tx.category.toLowerCase().includes(search.toLowerCase())
+      !query ||
+      tx.title.toLowerCase().includes(query) ||
+      tx.category.toLowerCase().includes(query)
     return matchFilter && matchSearch
   })
 
   return (
-    <section className={`mb-${isPreview ? 4 : 8}`}>
+    <section className={isPreview ? "mb-4" : "mb-8"}>
       {!isPreview && (
         <>
           <div className="flex items-center justify-between mb-4">
@@ -53,36 +59,20 @@ export default function TransactionList({
           </div>
 
           <div className="flex gap-2 mb-6">
-            <button
-              onClick={() => setFilter("all")}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                filter === "all"
-                  ? "bg-[#0A0D14] text-white shadow-sm"
-                  : "bg-white text-[#64748B] border border-[#EEF0F3]"
-              }`}
-            >
-              All
-            </button>
-            <button
-              onClick={() => setFilter("income")}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                filter === "income"
-                  ? "bg-[#0A0D14] text-white shadow-sm"
-                  : "bg-white text-[#64748B] border border-[#EEF0F3]"
-              }`}
-            >
-              Income
-            </button>
-            <button
-              onClick={() => setFilter("expense")}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                filter === "expense"
-                  ? "bg-[#0A0D14] text-white shadow-sm"
-                  : "bg-white text-[#64748B] border border-[#EEF0F3]"
-              }`}
-            >
-              Expenses
-            </button>
+            {(["all", "income", "expense"] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setFilter(tab)}
+                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+                  filter === tab
+                    ? "bg-[#0A0D14] text-white shadow-sm"
+                    : "bg-white text-[#64748B] border border-[#EEF0F3]"
+                }`}
+              >
+                {tab === "all" ? "All" : tab === "income" ? "Income" : "Expenses"}
+              </button>
+            ))}
           </div>
 
           <div className="relative mb-4">
@@ -103,52 +93,50 @@ export default function TransactionList({
       <div className="space-y-3">
         {filtered.length > 0 ? (
           filtered.map((tx) => {
-            const account =
-              ACCOUNTS.find((a) => a.lastFour === tx.id.split("-")[1]) ||
-              ACCOUNTS[0]
+            const amount = Number(tx.amount ?? 0)
+            const isCredit = amount >= 0
             return (
-              <div key={tx.id}>
-                <Link
-                  href="#"
-                  className="flex items-center justify-between p-3 bg-white rounded-xl border border-[#EEF0F3] transition-all hover:shadow-sm"
-                >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#F5F7FA] flex items-center justify-center text-lg">
-                    {tx.icon}
+              <div
+                key={tx.id}
+                className="flex items-center justify-between p-3 bg-white rounded-xl border border-[#EEF0F3] transition-all hover:shadow-sm gap-3"
+              >
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="w-10 h-10 shrink-0 rounded-lg bg-[#F5F7FA] flex items-center justify-center text-lg">
+                    {getCategoryIcon(tx.category)}
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-[#0A0D14] truncate">
-                      {tx.merchant}
+                      {tx.title}
                     </p>
                     <p className="text-[12px] text-[#64748B] truncate">
-                      {tx.category} • {tx.date}
+                      {formatCategoryLabel(tx.category)} • {formatTransactionDate(tx.created_at)}
                     </p>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="text-right shrink-0">
                   <span
                     className={`font-bold text-base tabular-nums ${
-                      tx.type === "credit"
-                        ? "text-[#007A54]"
-                        : "text-[#0A0D14]"
+                      isCredit ? "text-[#007A54]" : "text-[#0A0D14]"
                     }`}
                   >
-                    {tx.type === "credit" ? "+" : "-"}
-                    ${tx.amount.toFixed(2)}
+                    {isCredit ? "+" : "-"}${formatCurrency(Math.abs(amount))}
                   </span>
                   {tx.status === "pending" && (
-                    <span className="text-[10px] text-[#64748B] mt-0.5 block">
+                    <span className="text-[10px] text-[#9A6700] mt-0.5 block">
                       Pending
                     </span>
                   )}
                 </div>
-              </Link>
               </div>
             )
           })
         ) : (
-          <div className="text-center py-8 text-[#64748B] text-sm">
-            No transactions found.
+          <div className="text-center py-8 px-4 rounded-2xl bg-[#F5F7FA] border border-[#EEF0F3] text-[#64748B]">
+            <Inbox className="w-6 h-6 mx-auto mb-2 opacity-60" />
+            <p className="text-sm font-medium text-[#0A0D14]">No transactions yet</p>
+            <p className="text-xs mt-1">
+              {search ? "Try adjusting your search or filter." : "Your recent activity will appear here."}
+            </p>
           </div>
         )}
       </div>

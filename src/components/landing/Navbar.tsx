@@ -17,7 +17,7 @@ export default function Navbar() {
   const { user } = useAuth()
 
   return (
-    <header className="sticky top-0 z-50 border-b border-bank-border/80 bg-white/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-bank-border/80 bg-white/85 glass-blur">
       <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10" aria-label="Main navigation">
         <Link href="/landing" className="flex items-center gap-2.5 font-bold tracking-tight" aria-label="BoA home">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-bank-navy text-sm text-white">B</span>
@@ -49,7 +49,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="fixed inset-0 z-[60] bg-bank-navy/40 backdrop-blur-sm md:hidden" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-[60] bg-bank-navy/40 glass-blur-sm md:hidden" onClick={() => setOpen(false)}>
           <div className="ml-auto h-full w-[86%] max-w-sm bg-white p-6 shadow-device" onClick={(event) => event.stopPropagation()}>
             <div className="mb-10 flex items-center justify-between">
               <span className="font-bold">BoA</span>
